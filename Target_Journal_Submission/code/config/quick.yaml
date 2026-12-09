@@ -1,0 +1,33 @@
+# Pipeline-verification configuration (NOT the scientific experiment)
+mode: quick
+data_dir: data/raw/physionet2019
+processed_dir: data/processed_quick
+results_dir: results_quick
+seeds: [11, 23]
+patient_fraction: 0.15
+split: {train: 0.45, val: 0.10, cal: 0.10, pool: 0.20, test: 0.15}
+alphas: [0.10]
+alpha_primary: 0.10
+pi_max: 0.15
+pi_max_grid: [0.09, 0.15]
+delta: 0.05
+cooldown_hours: 12
+cooldown_grid: [12]
+detect_window: 24
+detect_window_grid: [24]
+silent_sizes: [250, 0]
+local_sizes: [100, 0]
+n_resamples: 30
+n_boot: 200
+models: [sirs, lr, gbdt, gru]
+featuresets: [full]
+featureset_models: {full: [sirs, lr, gbdt, gru]}
+physio_seeds: [11]
+robustness_seeds: [11]
+lr: {C_grid: [0.1], max_iter: 100}
+gbdt: {num_leaves: 15, learning_rate: 0.1, n_estimators: 60, early_stopping: 10, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.8}
+gru: {hidden: 16, epochs: 1, lr: 0.003, batch_size: 64, patience: 1}
+prevalence_grid: [0.06, 0.15]
+thin_grid: [1.0, 0.5]
+noise_grid: [0.0, 0.5]
+iw_clip: 20.0

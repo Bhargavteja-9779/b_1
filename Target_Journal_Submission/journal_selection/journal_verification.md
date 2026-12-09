@@ -7,7 +7,7 @@
 | Publisher-stated review/decision timelines | **Not verified** | springer.com/biomedcentral.com/sciencedirect.com/academic.oup.com return a JavaScript or Cloudflare bot challenge to automated clients; no bypass attempted |
 | Acceptance rate | **Not verified; no value quoted** | no reliable primary source found |
 | JIF of Critical Care | Partially verified | Springer journal page snippet: 2024 JIF 9.3, 5-yr 10.4; aggregators 11.4 (2025) and 7.6 conflict |
-| JCR quartile of Critical Care | Corroborated (Q1) by journalmetrics.org, editage, researcher.life; **not read from JCR** | web search |
+| JCR quartile of Critical Care | Corroborated (Q1) by journalmetrics.org and consistently across search results; **not read from JCR** | web search |
 | JCR category | Not independently verified | — |
 | Frontiers journals' JIF/quartile | **Verified from publisher page** (Frontiers' impact page for JCR 2025, retrieved 2026-12-09, saved) | `frontiers_impact_page_2026-12-09.html` |
 | Legitimacy of publisher | BMC/Springer Nature: established, COPE member, DOAJ-listed; Frontiers: established publisher, listed WoS/Scopus/PMC (not MDPI) | publisher pages; DOAJ |

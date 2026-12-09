@@ -4,7 +4,7 @@ TARGET JOURNAL: **Critical Care** (BMC; "the top open-access journal in critical
 PUBLISHER: BMC, part of Springer Nature
 ISSN: 1364-8535 (print) / 1466-609X (online) (as listed by DOAJ)
 JCR STATUS: indexed in Clarivate JCR (the Springer journal page reports a Journal Impact Factor; see below). Direct JCR access is not available in this environment, so the quartile is *corroborated, not read from JCR*.
-JCR QUARTILE: **Q1** — every source that states a quartile says Q1 (journalmetrics.org "Q1 JCR quartile"; editage; researcher.life). Not independently confirmed in JCR itself.
+JCR QUARTILE: **Q1** — journalmetrics.org states "Q1 JCR quartile" and the web search reported Q1 consistently across all sources that give a quartile for this journal. Not independently confirmed in JCR itself.
 JOURNAL IMPACT FACTOR: **9.3 (2024 JIF; 5-year 10.4)** per the Springer journal page (search-engine snippet of link.springer.com/journal/13054). Two aggregators list 11.4 for 2025 (June-2026 JCR release); this could not be confirmed from a primary source. A third aggregator lists 7.6. *Conflicting aggregator values — verify in JCR before submission.*
 JCR SUBJECT CATEGORY: Critical Care Medicine (standard JCR category for this journal; not independently verified here).
 VERIFIED REVIEW/DECISION TIMELINE: the publisher's own speed statistics could not be fetched (springer.com / biomedcentral.com sit behind a JavaScript bot challenge that we did not attempt to bypass). **Not verified from the publisher.**

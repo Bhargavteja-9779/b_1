@@ -1,0 +1,15 @@
+name: silent-mode-calibration
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - lightgbm
+  - matplotlib
+  - pyyaml
+  - pip
+  - pip:
+      - torch
+      - python-docx
