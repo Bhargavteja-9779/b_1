@@ -1,0 +1,99 @@
+{
+  "mode": "full",
+  "alpha_primary": 0.1,
+  "family_size": 6,
+  "correction": "Holm",
+  "confirmatory": [
+    {
+      "id": "H1_lr",
+      "desc": "SRC |FAI-alpha| cross > within (lr)",
+      "p": 0.0009765625,
+      "effect": 0.2485667583788019,
+      "ci": [
+        0.23068873494684686,
+        0.26595992295316645
+      ],
+      "rbc": 1.0,
+      "n": 10,
+      "cross_mean": 0.256659124366382,
+      "within_mean": 0.0080923659875801,
+      "p_holm": 0.005859375,
+      "significant_holm_0.05": true
+    },
+    {
+      "id": "H1_gbdt",
+      "desc": "SRC |FAI-alpha| cross > within (gbdt)",
+      "p": 0.0009765625,
+      "effect": 0.14837404091697906,
+      "ci": [
+        0.13897060786798127,
+        0.15692778952662156
+      ],
+      "rbc": 1.0,
+      "n": 10,
+      "cross_mean": 0.15628238290947283,
+      "within_mean": 0.007908341992493791,
+      "p_holm": 0.005859375,
+      "significant_holm_0.05": true
+    },
+    {
+      "id": "H1_gru",
+      "desc": "SRC |FAI-alpha| cross > within (gru)",
+      "p": 0.0009765625,
+      "effect": 0.27672161898220116,
+      "ci": [
+        0.25934842498575017,
+        0.29337706053712465
+      ],
+      "rbc": 1.0,
+      "n": 10,
+      "cross_mean": 0.28257985804313396,
+      "within_mean": 0.0058582390609327835,
+      "p_holm": 0.005859375,
+      "significant_holm_0.05": true
+    },
+    {
+      "id": "H2b_gbdt",
+      "desc": "PB-DKW cells with coverage>=0.95 (GBDT, n>=1000) vs 0.95",
+      "p": 0.0021224263786981594,
+      "k": 120,
+      "n": 120,
+      "frac_cells": 1.0,
+      "ci": [
+        0.9697270274225799,
+        1.0
+      ],
+      "mean_coverage": 1.0,
+      "p_holm": 0.005859375,
+      "significant_holm_0.05": true
+    },
+    {
+      "id": "H2c_gbdt",
+      "desc": "timely sensitivity ORACLE - PB-DKW (GBDT, alpha=.10)",
+      "p": 0.001953125,
+      "effect": 0.1318718905472637,
+      "ci": [
+        0.12419013757964563,
+        0.13927791142969362
+      ],
+      "rbc": 1.0,
+      "n": 10,
+      "oracle_mean": 0.4625501876582002,
+      "pbdkw_mean": 0.33067829711093655,
+      "p_holm": 0.005859375,
+      "significant_holm_0.05": true
+    },
+    {
+      "id": "H4_gbdt",
+      "desc": "PB-DKW coverage at pi'=6% > pi'=25% (pi_max=15%)",
+      "p": 1.0,
+      "effect": 0.0,
+      "rbc": 0.0,
+      "n": 40,
+      "cov_06": 1.0,
+      "cov_25": 1.0,
+      "p_holm": 1.0,
+      "significant_holm_0.05": false
+    }
+  ]
+}

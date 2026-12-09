@@ -1,0 +1,4 @@
+Threshold,Alerted septic,Alerted non-septic,Not alerted septic,Not alerted non-septic
+ORACLE,2089.0,5600.0,2301.0,50510.0
+PB-DKW,1520.0,2387.0,2870.0,53723.0
+SRC,2758.0,11746.0,1632.0,44364.0
