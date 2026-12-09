@@ -1,0 +1,1023 @@
+{
+ "reyna2020": {
+  "doi": "10.1097/ccm.0000000000004145",
+  "biblio": {
+   "volume": "48",
+   "issue": "2",
+   "first_page": "210",
+   "last_page": "217"
+  },
+  "pubdate": "2019-12-17",
+  "crossref": {
+   "title": "Early Prediction of Sepsis From Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019",
+   "container": "Critical Care Medicine",
+   "year": 2020,
+   "volume": "48",
+   "issue": "2",
+   "page": "210-217",
+   "authors": [
+    [
+     "Reyna",
+     "Matthew A."
+    ],
+    [
+     "Josef",
+     "Christopher S."
+    ],
+    [
+     "Jeter",
+     "Russell"
+    ],
+    [
+     "Shashikumar",
+     "Supreeth P."
+    ],
+    [
+     "Westover",
+     "M. Brandon"
+    ],
+    [
+     "Nemati",
+     "Shamim"
+    ]
+   ],
+   "n_authors": 8
+  }
+ },
+ "reyna2019cinc": {
+  "doi": "10.22489/cinc.2019.412",
+  "biblio": {
+   "volume": "45",
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2019-12-30",
+  "crossref": {
+   "title": "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019",
+   "container": "Computing in Cardiology Conference (CinC)",
+   "year": 2019,
+   "volume": "45",
+   "issue": null,
+   "page": null,
+   "authors": [
+    [
+     "Reyna",
+     "Matthew"
+    ],
+    [
+     "Prajwal Shashikumar",
+     "Supreeth"
+    ],
+    [
+     "Moody",
+     "Benjamin"
+    ],
+    [
+     "Gu",
+     "Ping"
+    ],
+    [
+     "Sharma",
+     "Ashish"
+    ],
+    [
+     "nemati",
+     "shamim"
+    ]
+   ],
+   "n_authors": 7
+  }
+ },
+ "singer2016": {
+  "doi": "10.1001/jama.2016.0287",
+  "biblio": {
+   "volume": "315",
+   "issue": "8",
+   "first_page": "801",
+   "last_page": "810"
+  },
+  "pubdate": "2016-02-22",
+  "crossref": {
+   "title": "The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
+   "container": "JAMA",
+   "year": 2016,
+   "volume": "315",
+   "issue": "8",
+   "page": "801",
+   "authors": [
+    [
+     "Singer",
+     "Mervyn"
+    ],
+    [
+     "Deutschman",
+     "Clifford S."
+    ],
+    [
+     "Seymour",
+     "Christopher Warren"
+    ],
+    [
+     "Shankar-Hari",
+     "Manu"
+    ],
+    [
+     "Annane",
+     "Djillali"
+    ],
+    [
+     "Bauer",
+     "Michael"
+    ]
+   ],
+   "n_authors": 19
+  }
+ },
+ "wong2021": {
+  "doi": "10.1001/jamainternmed.2021.2626",
+  "biblio": {
+   "volume": "181",
+   "issue": "8",
+   "first_page": "1065",
+   "last_page": "1070"
+  },
+  "pubdate": "2021-06-21",
+  "crossref": {
+   "title": "External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients",
+   "container": "JAMA Internal Medicine",
+   "year": 2021,
+   "volume": "181",
+   "issue": "8",
+   "page": "1065",
+   "authors": [
+    [
+     "Wong",
+     "Andrew"
+    ],
+    [
+     "Otles",
+     "Erkin"
+    ],
+    [
+     "Donnelly",
+     "John P."
+    ],
+    [
+     "Krumm",
+     "Andrew"
+    ],
+    [
+     "McCullough",
+     "Jeffrey"
+    ],
+    [
+     "DeTroyer-Cooley",
+     "Olivia"
+    ]
+   ],
+   "n_authors": 12
+  }
+ },
+ "moor2023": {
+  "doi": "10.1016/j.eclinm.2023.102124",
+  "biblio": {
+   "volume": "62",
+   "issue": null,
+   "first_page": "102124",
+   "last_page": "102124"
+  },
+  "pubdate": "2023-08-01",
+  "crossref": {
+   "title": "Predicting sepsis using deep learning across international sites: a retrospective development and validation study",
+   "container": "eClinicalMedicine",
+   "year": 2023,
+   "volume": "62",
+   "issue": null,
+   "page": "102124",
+   "authors": [
+    [
+     "Moor",
+     "Michael"
+    ],
+    [
+     "Bennett",
+     "Nicolas"
+    ],
+    [
+     "Ple\u010dko",
+     "Drago"
+    ],
+    [
+     "Horn",
+     "Max"
+    ],
+    [
+     "Rieck",
+     "Bastian"
+    ],
+    [
+     "Meinshausen",
+     "Nicolai"
+    ]
+   ],
+   "n_authors": 8
+  }
+ },
+ "burger2024": {
+  "doi": "10.1097/ccm.0000000000006359",
+  "biblio": {
+   "volume": "52",
+   "issue": "11",
+   "first_page": "1710",
+   "last_page": "1721"
+  },
+  "pubdate": "2024-07-03",
+  "crossref": {
+   "title": "The Impact of Multi-Institution Datasets on the Generalizability of Machine Learning Prediction Models in the ICU",
+   "container": "Critical Care Medicine",
+   "year": 2024,
+   "volume": "52",
+   "issue": "11",
+   "page": "1710-1721",
+   "authors": [
+    [
+     "Rockenschaub",
+     "Patrick"
+    ],
+    [
+     "Hilbert",
+     "Adam"
+    ],
+    [
+     "Kossen",
+     "Tabea"
+    ],
+    [
+     "Elbers",
+     "Paul"
+    ],
+    [
+     "von Dincklage",
+     "Falk"
+    ],
+    [
+     "Madai",
+     "Vince Istvan"
+    ]
+   ],
+   "n_authors": 7
+  }
+ },
+ "shashikumar2021": {
+  "doi": "10.1038/s41746-021-00504-6",
+  "biblio": {
+   "volume": "4",
+   "issue": "1",
+   "first_page": "134",
+   "last_page": "134"
+  },
+  "pubdate": "2021-09-09",
+  "crossref": {
+   "title": "Artificial intelligence sepsis prediction algorithm learns to say \u201cI don\u2019t know\u201d",
+   "container": "npj Digital Medicine",
+   "year": 2021,
+   "volume": "4",
+   "issue": "1",
+   "page": null,
+   "authors": [
+    [
+     "Shashikumar",
+     "Supreeth P."
+    ],
+    [
+     "Wardi",
+     "Gabriel"
+    ],
+    [
+     "Malhotra",
+     "Atul"
+    ],
+    [
+     "Nemati",
+     "Shamim"
+    ]
+   ],
+   "n_authors": 4
+  }
+ },
+ "npjdm2026_shift": {
+  "doi": "10.1038/s41746-026-02364-4",
+  "biblio": {
+   "volume": "9",
+   "issue": "1",
+   "first_page": "306",
+   "last_page": null
+  },
+  "pubdate": "2026-03-03",
+  "crossref": {
+   "title": "Evaluating deep learning sepsis prediction models in ICUs under distribution shift: a multi-centre retrospective cohort study",
+   "container": "npj Digital Medicine",
+   "year": 2026,
+   "volume": "9",
+   "issue": "1",
+   "page": null,
+   "authors": [
+    [
+     "Tranchellini",
+     "Fanny"
+    ],
+    [
+     "Farag",
+     "Youssef"
+    ],
+    [
+     "Jutzeler",
+     "Catherine"
+    ],
+    [
+     "Meegahapola",
+     "Lakmal"
+    ]
+   ],
+   "n_authors": 4
+  }
+ },
+ "medrxiv2026_obsproc": {
+  "doi": "10.64898/2026.04.05.26350209",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2026-04-06",
+  "crossref": {
+   "title": "Observation-process features are associated with larger domain shift in sepsis mortality prediction: a cross-database evaluation using MIMIC-IV and eICU-CRD",
+   "container": "",
+   "year": 2026,
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "authors": [
+    [
+     "Yamamoto",
+     "Ryohei"
+    ],
+    [
+     "Wu",
+     "Fan"
+    ],
+    [
+     "Sprehe",
+     "Laurine Kristin"
+    ],
+    [
+     "Abeer",
+     "Ayesha"
+    ],
+    [
+     "Celi",
+     "Leo Anthony"
+    ],
+    [
+     "Tohyama",
+     "Takeshi"
+    ]
+   ],
+   "n_authors": 6
+  }
+ },
+ "medrxiv2026_retrain": {
+  "doi": "10.64898/2026.08.18.26360666",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2026-08-21",
+  "crossref": {
+   "title": "Local retraining mitigates domain shift in sepsis prediction: Lessons from translating a neonatal model to mixed intensive care data",
+   "container": "",
+   "year": 2026,
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "authors": [
+    [
+     "Champeaux",
+     "Stella"
+    ],
+    [
+     "Booth",
+     "John"
+    ],
+    [
+     "Brown",
+     "Alexander"
+    ],
+    [
+     "Sebire",
+     "Neil J"
+    ],
+    [
+     "Drobnjak",
+     "Ivana"
+    ],
+    [
+     "Bowyer",
+     "Stuart"
+    ]
+   ],
+   "n_authors": 6
+  }
+ },
+ "frontmed2026_alertburden": {
+  "doi": "10.3389/fmed.2026.1993720",
+  "biblio": {
+   "volume": "13",
+   "issue": null,
+   "first_page": "1993720",
+   "last_page": "1993720"
+  },
+  "pubdate": "2026-11-13",
+  "crossref": {
+   "title": "Transportability, calibration, and alert burden of an hourly model for documented continuous vasopressor initiation: a retrospective three-database study",
+   "container": "Frontiers in Medicine",
+   "year": 2026,
+   "volume": "13",
+   "issue": null,
+   "page": null,
+   "authors": [
+    [
+     "Xu",
+     "Xiaoye"
+    ],
+    [
+     "Chen",
+     "Tielong"
+    ],
+    [
+     "Shu",
+     "Pengqin"
+    ],
+    [
+     "Liu",
+     "Zhao"
+    ],
+    [
+     "Ying",
+     "Fei"
+    ],
+    [
+     "Bao",
+     "Cheng"
+    ]
+   ],
+   "n_authors": 8
+  }
+ },
+ "applsci2026_fixedalert": {
+  "doi": "10.3390/app16062735",
+  "biblio": {
+   "volume": "16",
+   "issue": "6",
+   "first_page": "2735",
+   "last_page": null
+  },
+  "pubdate": "2026-03-12",
+  "crossref": {
+   "title": "Leakage-Aware Federated Learning for ICU Sepsis Early Warning: Fixed Alert-Rate Evaluation on PhysioNet/CinC 2019 and MIMIC-IV",
+   "container": "Applied Sciences",
+   "year": 2026,
+   "volume": "16",
+   "issue": "6",
+   "page": "2735",
+   "authors": [
+    [
+     "Jin",
+     "Hyejin"
+    ],
+    [
+     "Lee",
+     "Hongchul"
+    ]
+   ],
+   "n_authors": 2
+  }
+ },
+ "npjdm2025_srpm_review": {
+  "doi": "10.1038/s41746-025-01587-1",
+  "biblio": {
+   "volume": "8",
+   "issue": "1",
+   "first_page": "190",
+   "last_page": "190"
+  },
+  "pubdate": "2025-04-07",
+  "crossref": {
+   "title": "A methodological systematic review of validation and performance of sepsis real-time prediction models",
+   "container": "npj Digital Medicine",
+   "year": 2025,
+   "volume": "8",
+   "issue": "1",
+   "page": null,
+   "authors": [
+    [
+     "Wang",
+     "Zichen"
+    ],
+    [
+     "Wang",
+     "Wen"
+    ],
+    [
+     "Sun",
+     "Che"
+    ],
+    [
+     "Li",
+     "Jili"
+    ],
+    [
+     "Xie",
+     "Shuangyi"
+    ],
+    [
+     "Xu",
+     "Jiayue"
+    ]
+   ],
+   "n_authors": 13
+  }
+ },
+ "naturehealth2026_silent": {
+  "doi": "10.1038/s44360-025-00048-z",
+  "biblio": {
+   "volume": "1",
+   "issue": "5",
+   "first_page": "532",
+   "last_page": "554"
+  },
+  "pubdate": "2026-02-16",
+  "crossref": {
+   "title": "A scoping review of silent trials for medical artificial intelligence",
+   "container": "Nature Health",
+   "year": 2026,
+   "volume": "1",
+   "issue": "5",
+   "page": "532-554",
+   "authors": [
+    [
+     "Tikhomirov",
+     "Lana"
+    ],
+    [
+     "Semmler",
+     "Carolyn"
+    ],
+    [
+     "Prizant",
+     "Noah"
+    ],
+    [
+     "Bhasin",
+     "Srijan"
+    ],
+    [
+     "Kenyon",
+     "Georgia"
+    ],
+    [
+     "van der Vegt",
+     "Anton"
+    ]
+   ],
+   "n_authors": 27
+  }
+ },
+ "npjdm2025_sepsiswatch": {
+  "doi": "10.1038/s41746-025-01664-5",
+  "biblio": {
+   "volume": "8",
+   "issue": "1",
+   "first_page": "350",
+   "last_page": "350"
+  },
+  "pubdate": "2025-06-11",
+  "crossref": {
+   "title": "Evaluating sepsis watch generalizability through multisite external validation of a sepsis machine learning model",
+   "container": "npj Digital Medicine",
+   "year": 2025,
+   "volume": "8",
+   "issue": "1",
+   "page": null,
+   "authors": [
+    [
+     "Valan",
+     "Bruno"
+    ],
+    [
+     "Prakash",
+     "Anusha"
+    ],
+    [
+     "Ratliff",
+     "William"
+    ],
+    [
+     "Gao",
+     "Michael"
+    ],
+    [
+     "Muthya",
+     "Srikanth"
+    ],
+    [
+     "Thomas",
+     "Ajit"
+    ]
+   ],
+   "n_authors": 15
+  }
+ },
+ "jamano2026_esmv2": {
+  "doi": "10.1001/jamanetworkopen.2026.0181",
+  "biblio": {
+   "volume": "9",
+   "issue": "2",
+   "first_page": "e260181",
+   "last_page": "e260181"
+  },
+  "pubdate": "2026-02-27",
+  "crossref": {
+   "title": "Multicenter Prospective Validation of an Updated Proprietary Sepsis Prediction Model",
+   "container": "JAMA Network Open",
+   "year": 2026,
+   "volume": "9",
+   "issue": "2",
+   "page": "e260181",
+   "authors": [
+    [
+     "Wong",
+     "Andrew"
+    ],
+    [
+     "Currey",
+     "Danielle"
+    ],
+    [
+     "Schwinne",
+     "Megan"
+    ],
+    [
+     "Park-Egan",
+     "Brenna"
+    ],
+    [
+     "Meyer",
+     "Sean"
+    ],
+    [
+     "Gutting",
+     "Andrew"
+    ]
+   ],
+   "n_authors": 16
+  }
+ },
+ "ejcm2026_alerts": {
+  "doi": "10.24018/clinicmed.2026.7.5.70709",
+  "biblio": {
+   "volume": "7",
+   "issue": "5",
+   "first_page": "7",
+   "last_page": "11"
+  },
+  "pubdate": "2026-09-25",
+  "crossref": {
+   "title": "AI Sepsis Alerts at the Bedside: Early Detection, False Positives, and Alert Fatigue",
+   "container": "European Journal of Clinical Medicine",
+   "year": 2026,
+   "volume": "7",
+   "issue": "5",
+   "page": "7-11",
+   "authors": [
+    [
+     "Jaidev",
+     "Praveena"
+    ],
+    [
+     "Palkamsetti",
+     "Sireesha"
+    ],
+    [
+     "Hashim",
+     "Rasiya"
+    ],
+    [
+     "Anam",
+     "Ramanakumar"
+    ]
+   ],
+   "n_authors": 4
+  }
+ },
+ "lipton2018": {
+  "doi": "10.48550/arxiv.1802.03916",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "3122",
+   "last_page": "3130"
+  },
+  "pubdate": "2018-02-12"
+ },
+ "tibshirani2019": {
+  "doi": "10.48550/arxiv.1904.06019",
+  "biblio": {
+   "volume": "32",
+   "issue": null,
+   "first_page": "2526",
+   "last_page": "2536"
+  },
+  "pubdate": "2019-12-08"
+ },
+ "bates2021": {
+  "doi": "10.1145/3478535",
+  "biblio": {
+   "volume": "68",
+   "issue": "6",
+   "first_page": "1",
+   "last_page": "34"
+  },
+  "pubdate": "2021-09-30",
+  "crossref": {
+   "title": "Distribution-free, Risk-controlling Prediction Sets",
+   "container": "Journal of the ACM",
+   "year": 2021,
+   "volume": "68",
+   "issue": "6",
+   "page": "1-34",
+   "authors": [
+    [
+     "Bates",
+     "Stephen"
+    ],
+    [
+     "Angelopoulos",
+     "Anastasios"
+    ],
+    [
+     "Lei",
+     "Lihua"
+    ],
+    [
+     "Malik",
+     "Jitendra"
+    ],
+    [
+     "Jordan",
+     "Michael"
+    ]
+   ],
+   "n_authors": 5
+  }
+ },
+ "shimodaira2000": {
+  "doi": "10.1016/s0378-3758(00)00115-4",
+  "biblio": {
+   "volume": "90",
+   "issue": "2",
+   "first_page": "227",
+   "last_page": "244"
+  },
+  "pubdate": "2000-10-01",
+  "crossref": {
+   "title": "Improving predictive inference under covariate shift by weighting the log-likelihood function",
+   "container": "Journal of Statistical Planning and Inference",
+   "year": 2000,
+   "volume": "90",
+   "issue": "2",
+   "page": "227-244",
+   "authors": [
+    [
+     "Shimodaira",
+     "Hidetoshi"
+    ]
+   ],
+   "n_authors": 1
+  }
+ },
+ "watch2025": {
+  "doi": "10.48550/arxiv.2505.04608",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2025-10-06"
+ },
+ "massart1990": {
+  "doi": "10.1214/aop/1176990746",
+  "biblio": {
+   "volume": "18",
+   "issue": "3",
+   "first_page": "1269",
+   "last_page": "1283"
+  },
+  "pubdate": "1990-07-01",
+  "crossref": {
+   "title": "The Tight Constant in the Dvoretzky-Kiefer-Wolfowitz Inequality",
+   "container": "The Annals of Probability",
+   "year": 1990,
+   "volume": "18",
+   "issue": "3",
+   "page": "1269-1283",
+   "authors": [
+    [
+     "Massart",
+     "P."
+    ]
+   ],
+   "n_authors": 1
+  }
+ },
+ "clopper1934": {
+  "doi": "10.1093/biomet/26.4.404",
+  "biblio": {
+   "volume": "26",
+   "issue": "4",
+   "first_page": "404",
+   "last_page": "413"
+  },
+  "pubdate": "1934-12-01",
+  "crossref": {
+   "title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+   "container": "Biometrika",
+   "year": 1934,
+   "volume": "26",
+   "issue": "4",
+   "page": "404-413",
+   "authors": [
+    [
+     "CLOPPER",
+     "C. J."
+    ],
+    [
+     "PEARSON",
+     "E. S."
+    ]
+   ],
+   "n_authors": 2
+  }
+ },
+ "tripodai2024": {
+  "doi": "10.1136/bmj-2023-078378",
+  "biblio": {
+   "volume": "385",
+   "issue": null,
+   "first_page": "e078378",
+   "last_page": "e078378"
+  },
+  "pubdate": "2024-04-16",
+  "crossref": {
+   "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+   "container": "BMJ",
+   "year": 2024,
+   "volume": "385",
+   "issue": null,
+   "page": "e078378",
+   "authors": [
+    [
+     "Collins",
+     "Gary S"
+    ],
+    [
+     "Moons",
+     "Karel G M"
+    ],
+    [
+     "Dhiman",
+     "Paula"
+    ],
+    [
+     "Riley",
+     "Richard D"
+    ],
+    [
+     "Beam",
+     "Andrew L"
+    ],
+    [
+     "Van Calster",
+     "Ben"
+    ]
+   ],
+   "n_authors": 34
+  }
+ },
+ "uai2025_labelfree_sets": {
+  "doi": "10.48550/arxiv.2406.01416",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2025-07-11"
+ },
+ "cho2014": {
+  "doi": "10.48550/arxiv.1406.1078",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2014-06-03"
+ },
+ "saerens2002": {
+  "doi": "10.1162/089976602753284446",
+  "biblio": {
+   "volume": "14",
+   "issue": "1",
+   "first_page": "21",
+   "last_page": "41"
+  },
+  "pubdate": "2002-01-01",
+  "crossref": {
+   "title": "Adjusting the Outputs of a Classifier to New a\n                    <i>Priori</i>\n                    Probabilities: A Simple Procedure",
+   "container": "Neural Computation",
+   "year": 2002,
+   "volume": "14",
+   "issue": "1",
+   "page": "21-41",
+   "authors": [
+    [
+     "Saerens",
+     "Marco"
+    ],
+    [
+     "Latinne",
+     "Patrice"
+    ],
+    [
+     "Decaestecker",
+     "Christine"
+    ]
+   ],
+   "n_authors": 3
+  }
+ },
+ "ancker2017": {
+  "doi": "10.1186/s12911-017-0430-8",
+  "biblio": {
+   "volume": "17",
+   "issue": "1",
+   "first_page": "36",
+   "last_page": "36"
+  },
+  "pubdate": "2017-04-10",
+  "crossref": {
+   "title": "Effects of workload, work complexity, and repeated alerts on alert fatigue in a clinical decision support system",
+   "container": "BMC Medical Informatics and Decision Making",
+   "year": 2017,
+   "volume": "17",
+   "issue": "1",
+   "page": null,
+   "authors": [
+    [
+     "with the HITEC Investigators",
+     ""
+    ],
+    [
+     "Ancker",
+     "Jessica S."
+    ],
+    [
+     "Edwards",
+     "Alison"
+    ],
+    [
+     "Nosal",
+     "Sarah"
+    ],
+    [
+     "Hauser",
+     "Diane"
+    ],
+    [
+     "Mauer",
+     "Elizabeth"
+    ]
+   ],
+   "n_authors": 7
+  }
+ },
+ "ke2017_lgbm": {
+  "doi": ""
+ }
+}

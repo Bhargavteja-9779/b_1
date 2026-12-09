@@ -1,0 +1,27 @@
+def background(doc, cfg):
+    doc.h("Background", 1)
+    doc.p("Machine-learning sepsis early-warning systems are being deployed in hospitals, but their performance often falls when they leave the hospital in which they were developed. "
+          "An external validation of a widely implemented proprietary model reported discrimination and calibration in a new academic health system [@wong2021]; a later multicentre study validated an updated version of that model at four US systems [@jamano2026_esmv2]; "
+          "deep-learning studies across ICU databases report lower discrimination at unseen sites than at the development site [@moor2023; @burger2024]; "
+          "the usual remedy is adaptation with labeled target data (fine-tuning, retraining or domain adaptation), and the best strategy depends on how much target data are available [@moor2023; @npjdm2026_shift]; "
+          "and a systematic review of 91 real-time sepsis prediction studies found that only about half used full-window validation with both model- and outcome-level metrics, with utility scores falling from internal to external validation [@npjdm2025_srpm_review]. "
+          "Most of this work concerns discrimination (AUROC/AUPRC) and model adaptation.")
+    doc.p("For clinicians the operational quantity is different: how many patients are alerted, and how many of them do not develop sepsis. In ambulatory care, repeated alerts and heavier workload were associated with lower alert acceptance [@ancker2017], "
+          "and reviews of sepsis alerting recommend local validation and transparent threshold selection [@ejcm2026_alerts]. "
+          "A model can keep its discrimination while its alert policy becomes unworkable in a new setting: a recent three-database study of vasopressor-initiation alerts found that, with thresholds set to a fixed alert rate on a calibration set, "
+          "detection and false-alert counts remained setting-dependent [@frontmed2026_alertburden]; a federated-learning study evaluated A→B and B→A transfer on the same sepsis data set used here and compared models at a fixed alert workload [@applsci2026_fixedalert]. "
+          "Those studies evaluate thresholds empirically; they do not ask what can be guaranteed about false-alert burden at a new hospital before outcome labels exist.")
+    doc.p("Hospitals typically do have an interval in which labels are not yet available but model scores are: the \"silent\" (shadow) phase, in which a model runs without influencing care. A recent scoping review of 75 silent evaluations found heterogeneous practice, "
+          "mostly technical metrics such as the AUC, and no formal guideline for conducting them [@naturehealth2026_silent]. Silent-mode scores are unlabeled, yet they carry exact information about one alert-burden quantity: the share of patients who would be alerted at a given threshold. "
+          "Related work addresses distribution shift without target labels in other ways: estimating label proportions with black-box predictors [@lipton2018], re-weighting for covariate shift [@shimodaira2000; @tibshirani2019], "
+          "adapting conformal prediction sets using unlabeled data [@uai2025_labelfree_sets], risk-controlling prediction sets with held-out labeled data [@bates2021], post-deployment monitoring with conformal martingales [@watch2025] "
+          "and abstention in a sepsis model for unfamiliar patients [@shashikumar2021]. In the literature we retrieved (search record in Additional file 3), we did not find a label-free procedure with a finite-sample guarantee on the false-alert incidence of a transported sepsis score, "
+          "nor an empirical comparison of such procedures with source-fixed, importance-weighted and labeled local thresholds under measurement-process shift.")
+    doc.p("We therefore studied silent-mode threshold calibration for transported sepsis early-warning scores. Our contributions are: (i) a short identification argument showing which alert-burden quantities are identifiable from unlabeled data "
+          "(total patient alert incidence) and which are not (false-alert incidence among non-septic patients without a prevalence bound; timely sensitivity); "
+          "(ii) a prevalence-bounded rule with a Dvoretzky–Kiefer–Wolfowitz finite-sample guarantee on false-alert incidence; and (iii) a pre-registered, fully reproducible comparison on two open hospitals, "
+          "four score generators (rule, regression, gradient boosting, recurrent network) and two alert policies, including its price in sensitivity, label efficiency against labeled local calibration, and robustness to prevalence mis-specification, measurement-intensity shift, sensor noise and ICU-type shift. "
+          "We do not claim novelty for quantile thresholds, fixed-alert-rate evaluation or conformal methods per se.")
+    doc.p("**Objectives.** (RQ1) How far does a source-calibrated threshold deviate from its nominal false-alert incidence when moved between hospitals, compared with within-hospital deployment? "
+          "(RQ2) Does a prevalence-bounded unlabeled rule control false-alert incidence as its guarantee states, and what does that cost in timely sensitivity? "
+          "(RQ3) How many labeled target patients does local calibration need to match it? (RQ4) How robust is it to prevalence mis-specification, measurement-intensity shift, noise and ICU-type shift? (RQ5) Are conclusions consistent across four score generators?")
