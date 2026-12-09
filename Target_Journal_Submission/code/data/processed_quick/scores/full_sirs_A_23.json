@@ -1,0 +1,1 @@
+{"n_params": 0, "train_seconds": 1.5790999896125868e-05, "infer_s_per_1k_rows": 7.416534226125201e-06, "peak_rss_mb": 667.58984375, "rss_increase_mb": 0.0, "model": "sirs", "featureset": "full", "source": "A", "seed": 23}

@@ -1,0 +1,1 @@
+{"n_params": 117, "C": 0.1, "val_auc": 0.695067911682191, "train_seconds": 1.1381008739999743, "infer_s_per_1k_rows": 0.0012778829869485077, "peak_rss_mb": 674.6484375, "rss_increase_mb": 7.05859375, "model": "lr", "featureset": "full", "source": "A", "seed": 11}

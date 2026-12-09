@@ -1,0 +1,23 @@
+{
+  "mode": "quick",
+  "alpha_primary": 0.1,
+  "family_size": 1,
+  "correction": "Holm",
+  "confirmatory": [
+    {
+      "id": "H2b_gbdt",
+      "desc": "PB-DKW cells with coverage>=0.95 (GBDT, n>=1000) vs 0.95",
+      "p": 0.6634204312890623,
+      "k": 8,
+      "n": 8,
+      "frac_cells": 1.0,
+      "ci": [
+        0.6305833524471808,
+        1.0
+      ],
+      "mean_coverage": 1.0,
+      "p_holm": 0.6634204312890623,
+      "significant_holm_0.05": false
+    }
+  ]
+}

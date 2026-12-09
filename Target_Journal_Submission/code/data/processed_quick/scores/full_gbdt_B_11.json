@@ -1,0 +1,1 @@
+{"n_params": 30, "n_trees": 2, "train_seconds": 0.42510373699997217, "infer_s_per_1k_rows": 0.00020893115075078497, "peak_rss_mb": 675.796875, "rss_increase_mb": 0.0, "model": "gbdt", "featureset": "full", "source": "B", "seed": 11}

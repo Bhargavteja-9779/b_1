@@ -1,0 +1,1 @@
+{"n_params": 6625, "val_loss": 0.2555132889067862, "epochs_run": 1, "device": "cpu", "history": [{"epoch": 1, "val_loss": 0.2555132889067862, "train_loss": 0.47091579884226203}], "train_seconds": 0.6636457080003311, "infer_s_per_1k_rows": 0.002708515873120113, "peak_rss_mb": 884.3671875, "rss_increase_mb": 0.0, "model": "gru", "featureset": "full", "source": "B", "seed": 23}

@@ -1,5 +1,7 @@
 """Operating-point metrics at a threshold, hour-level discrimination, calibration and cluster-bootstrap CIs."""
+import warnings
 import numpy as np
+warnings.filterwarnings("ignore", message="All-NaN slice encountered")
 from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
 from src.evaluation.utility import normalized_utility
 
