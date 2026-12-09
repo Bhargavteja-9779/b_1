@@ -1,0 +1,33 @@
+journal,pubmed_ta,n_articles_window,n_sampled,n_with_dates,median,q1,q3,p90,share_le72
+Frontiers in Big Data,Front Big Data,140,140,140,76.0,52,115,164,0.471
+Frontiers in Bioinformatics,Front Bioinform,390,300,300,69.0,49,103,141,0.533
+Frontiers in Radiology,Front Radiol,150,150,150,75.5,56,103,136,0.48
+Frontiers in Nutrition,Front Nutr,3566,300,300,71.0,50,106,147,0.513
+Frontiers in Drug Discovery,Front Drug Discov (Lausanne),3,3,0,,,,,
+Frontiers in Agronomy,Front Agron,0,0,0,,,,,
+Frontiers in Marine Science,Front Mar Sci,1,1,0,,,,,
+Frontiers in Computational Neuroscience,Front Comput Neurosci,179,179,179,77,52,111,174,0.458
+Frontiers in Behavioral Neuroscience,Front Behav Neurosci,220,220,220,73.5,51,115,161,0.486
+Frontiers in Psychology,Front Psychol,8264,300,300,83.0,55,126,179,0.427
+Frontiers in Toxicology,Front Toxicol,259,259,259,73,48,101,132,0.498
+Frontiers in Veterinary Science,Front Vet Sci,2539,300,300,66.0,48,93,133,0.597
+Frontiers in Synaptic Neuroscience,Front Synaptic Neurosci,22,22,22,58.0,40,95,126,0.545
+Frontiers in Robotics and AI,Front Robot AI,355,300,300,75.5,54,105,158,0.47
+Frontiers in Neurorobotics,Front Neurorobot,104,104,104,72.5,44,101,129,0.5
+Frontiers in Computational Neuroscience (dup check),Front Comput Neurosci,179,179,179,77,52,111,174,0.458
+Annals of Intensive Care (Springer Nature),Ann Intensive Care,179,179,140,115.0,87,164,203,0.129
+Journal of Intensive Care (BMC),J Intensive Care,100,100,100,77.0,56,107,138,0.43
+Intensive Care Medicine Experimental (Springer Nature),Intensive Care Med Exp,163,163,163,108,81,149,196,0.178
+Critical Care Explorations (SCCM),Crit Care Explor,206,206,0,,,,,
+Respiratory Research (BMC),Respir Res,541,300,300,109.0,83,156,214,0.167
+Cardiovascular Diabetology (BMC),Cardiovasc Diabetol,484,300,300,63.0,48,86,127,0.617
+Biomarker Research (BMC),Biomark Res,81,81,81,115,76,152,210,0.21
+Journal of Hematology and Oncology (BMC),J Hematol Oncol,54,54,53,87,59,107,143,0.415
+Molecular Cancer (BMC),Mol Cancer,179,179,170,127.0,90,168,222,0.135
+European Heart Journal Digital Health (OUP),Eur Heart J Digit Health,249,249,247,118,89,157,208,0.109
+Alzheimers Research and Therapy (BMC),Alzheimers Res Ther,370,300,300,115.5,89,168,239,0.137
+Journal of Neuroinflammation (BMC),J Neuroinflammation,460,300,297,106,73,145,193,0.249
+Environment International (Elsevier),Environ Int,1004,300,300,113.0,93,149,196,0.1
+Science of the Total Environment (Elsevier),Sci Total Environ,2095,300,279,110,84,158,231,0.133
+Frontiers in Environmental Science,Front Environ Sci,0,0,0,,,,,
+Frontiers in Earth Science,Front Earth Sci,0,0,0,,,,,

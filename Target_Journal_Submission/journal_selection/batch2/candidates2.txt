@@ -1,0 +1,32 @@
+Frontiers in Big Data|Front Big Data
+Frontiers in Bioinformatics|Front Bioinform
+Frontiers in Radiology|Front Radiol
+Frontiers in Nutrition|Front Nutr
+Frontiers in Drug Discovery|Front Drug Discov (Lausanne)
+Frontiers in Agronomy|Front Agron
+Frontiers in Marine Science|Front Mar Sci
+Frontiers in Computational Neuroscience|Front Comput Neurosci
+Frontiers in Behavioral Neuroscience|Front Behav Neurosci
+Frontiers in Psychology|Front Psychol
+Frontiers in Toxicology|Front Toxicol
+Frontiers in Veterinary Science|Front Vet Sci
+Frontiers in Synaptic Neuroscience|Front Synaptic Neurosci
+Frontiers in Robotics and AI|Front Robot AI
+Frontiers in Neurorobotics|Front Neurorobot
+Frontiers in Computational Neuroscience (dup check)|Front Comput Neurosci
+Annals of Intensive Care (Springer Nature)|Ann Intensive Care
+Journal of Intensive Care (BMC)|J Intensive Care
+Intensive Care Medicine Experimental (Springer Nature)|Intensive Care Med Exp
+Critical Care Explorations (SCCM)|Crit Care Explor
+Respiratory Research (BMC)|Respir Res
+Cardiovascular Diabetology (BMC)|Cardiovasc Diabetol
+Biomarker Research (BMC)|Biomark Res
+Journal of Hematology and Oncology (BMC)|J Hematol Oncol
+Molecular Cancer (BMC)|Mol Cancer
+European Heart Journal Digital Health (OUP)|Eur Heart J Digit Health
+Alzheimers Research and Therapy (BMC)|Alzheimers Res Ther
+Journal of Neuroinflammation (BMC)|J Neuroinflammation
+Environment International (Elsevier)|Environ Int
+Science of the Total Environment (Elsevier)|Sci Total Environ
+Frontiers in Environmental Science|Front Environ Sci
+Frontiers in Earth Science|Front Earth Sci

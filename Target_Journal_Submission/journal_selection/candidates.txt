@@ -1,0 +1,64 @@
+Frontiers in Immunology|Front Immunol
+Frontiers in Plant Science|Front Plant Sci
+Frontiers in Public Health|Front Public Health
+Frontiers in Medicine|Front Med (Lausanne)
+Frontiers in Neuroscience|Front Neurosci
+Frontiers in Oncology|Front Oncol
+Frontiers in Genetics|Front Genet
+Frontiers in Cell and Developmental Biology|Front Cell Dev Biol
+Frontiers in Bioengineering and Biotechnology|Front Bioeng Biotechnol
+Frontiers in Physiology|Front Physiol
+Frontiers in Pharmacology|Front Pharmacol
+Frontiers in Cardiovascular Medicine|Front Cardiovasc Med
+Frontiers in Neuroinformatics|Front Neuroinform
+Frontiers in Artificial Intelligence|Front Artif Intell
+Frontiers in Digital Health|Front Digit Health
+Frontiers in Microbiology|Front Microbiol
+Frontiers in Psychiatry|Front Psychiatry
+Frontiers in Aging Neuroscience|Front Aging Neurosci
+Frontiers in Endocrinology|Front Endocrinol (Lausanne)
+Frontiers in Neurology|Front Neurol
+Frontiers in Cellular and Infection Microbiology|Front Cell Infect Microbiol
+Frontiers in Human Neuroscience|Front Hum Neurosci
+Frontiers in Molecular Biosciences|Front Mol Biosci
+Bioinformatics (OUP)|Bioinformatics
+Briefings in Bioinformatics (OUP)|Brief Bioinform
+GigaScience (OUP)|Gigascience
+JAMIA (OUP)|J Am Med Inform Assoc
+JAMIA Open (OUP)|JAMIA Open
+Bioinformatics Advances (OUP)|Bioinform Adv
+Database (OUP)|Database (Oxford)
+NAR Genomics and Bioinformatics (OUP)|NAR Genom Bioinform
+Computers in Biology and Medicine (Elsevier)|Comput Biol Med
+Artificial Intelligence in Medicine (Elsevier)|Artif Intell Med
+Journal of Biomedical Informatics (Elsevier)|J Biomed Inform
+Computer Methods and Programs in Biomedicine (Elsevier)|Comput Methods Programs Biomed
+Medical Image Analysis (Elsevier)|Med Image Anal
+Computational and Structural Biotechnology Journal (Elsevier)|Comput Struct Biotechnol J
+Patterns (Cell Press)|Patterns (N Y)
+iScience (Cell Press)|iScience
+Scientific Reports (Springer Nature)|Sci Rep
+Scientific Data (Springer Nature)|Sci Data
+Communications Biology (Springer Nature)|Commun Biol
+Communications Medicine (Springer Nature)|Commun Med (Lond)
+npj Digital Medicine (Springer Nature)|NPJ Digit Med
+Journal of Cheminformatics (BMC)|J Cheminform
+BMC Bioinformatics (BMC)|BMC Bioinformatics
+BMC Medical Informatics and Decision Making (BMC)|BMC Med Inform Decis Mak
+BMC Medical Research Methodology (BMC)|BMC Med Res Methodol
+Journal of Translational Medicine (BMC)|J Transl Med
+BMC Medicine (BMC)|BMC Med
+Critical Care (BMC)|Crit Care
+Journal of NeuroEngineering and Rehabilitation (BMC)|J Neuroeng Rehabil
+Genome Biology (BMC)|Genome Biol
+IEEE Journal of Biomedical and Health Informatics|IEEE J Biomed Health Inform
+IEEE Transactions on Neural Systems and Rehabilitation Engineering|IEEE Trans Neural Syst Rehabil Eng
+IEEE Transactions on Biomedical Engineering|IEEE Trans Biomed Eng
+IEEE Transactions on Neural Networks and Learning Systems|IEEE Trans Neural Netw Learn Syst
+Journal of Medical Internet Research (JMIR)|J Med Internet Res
+JMIR Medical Informatics (JMIR)|JMIR Med Inform
+JMIR mHealth and uHealth (JMIR)|JMIR Mhealth Uhealth
+JMIR AI (JMIR)|JMIR AI
+PLOS Computational Biology|PLoS Comput Biol
+PLOS ONE|PLoS One
+Neural Networks (Elsevier)|Neural Netw
