@@ -33,6 +33,8 @@ def main():
     data = P.prepare_data(cfg, log)
     rep = audit(data.raws, data.splits, os.path.join(cfg["results_dir"], "leakage_audit.json"))
     log.info(f"leakage audit: {rep}")
+    from src.data.describe import describe
+    describe(data.raws, cfg["results_dir"])
     if not a.skip_train:
         P.run_training(cfg, data, log)
     if not a.skip_experiments:

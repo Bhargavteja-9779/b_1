@@ -1,0 +1,9 @@
+Model,Deployment,Coverage,Mean FAI,Mean sensitivity,P(no alert)
+LightGBM,cross,1.00 (0.00),0.022 (0.004),0.171 (0.000),0.00
+LightGBM,within,1.00 (0.00),0.028 (0.008),0.215 (0.000),0.00
+GRU,cross,1.00 (0.00),0.040 (0.003),0.078 (0.046),0.00
+GRU,within,1.00 (0.00),0.029 (0.003),0.138 (0.130),0.00
+Logistic regression,cross,1.00 (0.00),0.028 (0.006),0.163 (0.009),0.00
+Logistic regression,within,1.00 (0.00),0.027 (0.006),0.187 (0.069),0.00
+SIRS rule,cross,1.00 (0.00),0.000 (0.000),0.000 (0.000),0.00
+SIRS rule,within,1.00 (0.00),0.000 (0.000),0.000 (0.000),0.00

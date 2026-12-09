@@ -1,0 +1,7 @@
+Analysis,Value,Method,FAI,Timely sensitivity,Alerts/100 pt-days
+cooldown R (h),12,ORACLE,0.088 (0.015),0.305 (0.058),14.59 (1.62)
+cooldown R (h),12,PB-DKW,0.022 (0.004),0.171 (0.000),5.63 (0.79)
+cooldown R (h),12,SRC,0.260 (0.004),0.427 (0.057),34.25 (1.03)
+detection window (h),24,ORACLE,0.088 (0.015),0.305 (0.058),14.59 (1.62)
+detection window (h),24,PB-DKW,0.022 (0.004),0.171 (0.000),5.63 (0.79)
+detection window (h),24,SRC,0.260 (0.004),0.427 (0.057),34.25 (1.03)

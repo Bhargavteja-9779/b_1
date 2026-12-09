@@ -1,0 +1,61 @@
+Model,Perturbation,Method,FAI,Timely sensitivity
+GRU,noise=0.5,ORACLE,0.098,0.195
+GRU,noise=0.5,PB,0.091,0.157
+GRU,noise=0.5,PB-DKW,0.039,0.098
+GRU,noise=0.5,SRC,0.375,0.439
+GRU,noise=0.5,UQ,0.109,0.243
+GRU,none,ORACLE,0.098,0.195
+GRU,none,PB,0.092,0.210
+GRU,none,PB-DKW,0.042,0.111
+GRU,none,SRC,0.376,0.446
+GRU,none,UQ,0.106,0.263
+GRU,thin=0.5,ORACLE,0.098,0.137
+GRU,thin=0.5,PB,0.089,0.111
+GRU,thin=0.5,PB-DKW,0.034,0.053
+GRU,thin=0.5,SRC,0.322,0.368
+GRU,thin=0.5,UQ,0.112,0.177
+LightGBM,noise=0.5,ORACLE,0.080,0.339
+LightGBM,noise=0.5,PB,0.047,0.184
+LightGBM,noise=0.5,PB-DKW,0.015,0.184
+LightGBM,noise=0.5,SRC,0.315,0.468
+LightGBM,noise=0.5,UQ,0.083,0.339
+LightGBM,none,ORACLE,0.077,0.347
+LightGBM,none,PB,0.066,0.301
+LightGBM,none,PB-DKW,0.025,0.171
+LightGBM,none,SRC,0.263,0.468
+LightGBM,none,UQ,0.090,0.367
+LightGBM,thin=0.5,ORACLE,0.076,0.407
+LightGBM,thin=0.5,PB,0.069,0.394
+LightGBM,thin=0.5,PB-DKW,0.028,0.211
+LightGBM,thin=0.5,SRC,0.224,0.482
+LightGBM,thin=0.5,UQ,0.090,0.447
+Logistic regression,noise=0.5,ORACLE,0.098,0.299
+Logistic regression,noise=0.5,PB,0.075,0.235
+Logistic regression,noise=0.5,PB-DKW,0.030,0.170
+Logistic regression,noise=0.5,SRC,0.391,0.585
+Logistic regression,noise=0.5,UQ,0.109,0.319
+Logistic regression,none,ORACLE,0.098,0.279
+Logistic regression,none,PB,0.086,0.235
+Logistic regression,none,PB-DKW,0.032,0.170
+Logistic regression,none,SRC,0.255,0.449
+Logistic regression,none,UQ,0.118,0.307
+Logistic regression,thin=0.5,ORACLE,0.098,0.261
+Logistic regression,thin=0.5,PB,0.082,0.215
+Logistic regression,thin=0.5,PB-DKW,0.032,0.124
+Logistic regression,thin=0.5,SRC,0.236,0.418
+Logistic regression,thin=0.5,UQ,0.101,0.248
+SIRS rule,noise=0.5,ORACLE,0.000,0.000
+SIRS rule,noise=0.5,PB,0.000,0.000
+SIRS rule,noise=0.5,PB-DKW,0.000,0.000
+SIRS rule,noise=0.5,SRC,0.091,0.038
+SIRS rule,noise=0.5,UQ,0.000,0.000
+SIRS rule,none,ORACLE,0.024,0.120
+SIRS rule,none,PB,0.024,0.120
+SIRS rule,none,PB-DKW,0.000,0.000
+SIRS rule,none,SRC,0.051,0.051
+SIRS rule,none,UQ,0.000,0.000
+SIRS rule,thin=0.5,ORACLE,0.049,0.158
+SIRS rule,thin=0.5,PB,0.049,0.158
+SIRS rule,thin=0.5,PB-DKW,0.014,0.120
+SIRS rule,thin=0.5,SRC,0.035,0.038
+SIRS rule,thin=0.5,UQ,0.000,0.000

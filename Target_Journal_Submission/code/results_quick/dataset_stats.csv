@@ -1,0 +1,3 @@
+hospital,patients,hourly_rows,septic,septic_pct,stay_hours_median,stay_hours_q1,stay_hours_q3,stay_hours_septic_median,stay_hours_nonseptic_median,age_median,male_pct,unit_known_pct,micu_pct_of_known,onset_hour_median,onset_hour_q1,onset_hour_q3,label_rows_pct
+A,3050,117732,257,8.426229508196721,39.0,25.0,47.0,34.0,39.0,64.75,58.19672131147541,54.42622950819672,50.66265060240964,30.0,11.0,74.0,2.0826962932762547
+B,3000,112555,168,5.6000000000000005,38.0,23.0,47.0,32.0,38.0,62.0,54.03333333333333,70.06666666666666,49.476688867745004,28.5,8.0,55.5,1.4090888898760605

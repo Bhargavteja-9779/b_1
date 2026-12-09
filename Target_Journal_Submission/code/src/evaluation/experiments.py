@@ -168,13 +168,18 @@ def mc_coverage(cfg, rng, cal, pool, test, alpha, n, pi_prime=None, pi_maxes=Non
     for k, v in meth.items():
         a = np.array(v, float); tau, f, s = a[:, 0], a[:, 1], a[:, 2]
         name = k.split("|")[0]; kv = dict(x.split("=") for x in k.split("|")[1:])
+        pi_true = pi_prime if pi_prime is not None else float(pool.septic.mean())
+        if name in ("PB", "PB-DKW"):                      # general guarantee for any true prevalence: FAI <= alpha (1-pi_max)/(1-pi)
+            bound = alpha * (1.0 - float(kv["pi_max"])) / (1.0 - pi_true); cov_bound = float(np.mean(f <= bound + 1e-12))
+        else:
+            bound, cov_bound = np.nan, np.nan
         rows.append(dict(exp=tag, method=name, alpha=alpha, n_req=n, n=n_eff, pi_prime=pi_prime if pi_prime is not None else np.nan,
                          pi_max=float(kv.get("pi_max", np.nan)), delta=float(kv.get("delta", np.nan)), n_draws=len(v),
-                         coverage=float(np.mean(f <= alpha + 1e-12)), mean_fai=float(f.mean()), sd_fai=float(f.std()),
+                         coverage=float(np.mean(f <= alpha + 1e-12)), bound=bound, coverage_bound=cov_bound, mean_fai=float(f.mean()), sd_fai=float(f.std()),
                          mean_sens=float(s.mean()), sd_sens=float(s.std()), p_no_alert=float(np.mean(~np.isfinite(tau) & (tau > 0)))))
     # SRC reference (no resampling)
     rows.append(dict(exp=tag, method="SRC", alpha=alpha, n_req=n, n=np.nan, pi_prime=np.nan, pi_max=np.nan, delta=np.nan, n_draws=1,
-                     coverage=float(fai(tau_s) <= alpha + 1e-12), mean_fai=float(fai(tau_s)), sd_fai=0.0, mean_sens=float(sens(tau_s)),
+                     coverage=float(fai(tau_s) <= alpha + 1e-12), bound=np.nan, coverage_bound=np.nan, mean_fai=float(fai(tau_s)), sd_fai=0.0, mean_sens=float(sens(tau_s)),
                      sd_sens=0.0, p_no_alert=0.0))
     return rows
 

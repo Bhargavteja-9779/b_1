@@ -1,0 +1,2 @@
+Test,Hypothesis,n,Effect / estimate,p (raw),p (Holm),"Significant (Holm, 0.05)"
+H2b_gbdt,"PB-DKW cells with coverage>=0.95 (GBDT, n>=1000) vs 0.95",8,1.000 of cells ≥ 0.95,0.663,0.663,no

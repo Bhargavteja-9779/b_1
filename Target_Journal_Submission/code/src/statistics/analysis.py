@@ -39,7 +39,8 @@ def summarize_cov(cov, cfg):
     c["n_req"] = c["n_req"].fillna(-1).astype(int)
     c["cell_ok"] = (c["coverage"] >= 0.95).astype(float)
     keys = ["featureset", "model", "kind", "exp", "method", "alpha", "n_req", "pi_max", "delta", "pi_prime"]
-    vals = ["coverage", "cell_ok", "mean_fai", "sd_fai", "mean_sens", "p_no_alert"]
+    c["cell_ok_bound"] = (c["coverage_bound"] >= 0.95).astype(float).where(c["coverage_bound"].notna())
+    vals = ["coverage", "cell_ok", "coverage_bound", "cell_ok_bound", "bound", "mean_fai", "sd_fai", "mean_sens", "p_no_alert"]
     c = c[~((c["method"] == "SRC") & c.duplicated(["featureset", "model", "source", "target", "seed", "exp", "alpha", "n_req", "pi_prime"]))]
     out = _seed_mean_then_agg(c, keys, vals)
     out.to_csv(os.path.join(cfg["results_dir"], "summary_coverage.csv"), index=False)
