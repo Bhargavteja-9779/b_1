@@ -1,1 +1,1 @@
-{"n_params": 75, "n_trees": 5, "train_seconds": 0.42916587300032916, "infer_s_per_1k_rows": 0.00018056405936495016, "peak_rss_mb": 675.796875, "rss_increase_mb": 0.0, "model": "gbdt", "featureset": "full", "source": "A", "seed": 11}
+{"n_params": 75, "n_trees": 5, "train_seconds": 0.4803214180001305, "infer_s_per_1k_rows": 0.00017705162019363444, "peak_rss_mb": 664.59765625, "rss_increase_mb": 0.0, "model": "gbdt", "featureset": "full", "source": "A", "seed": 11}

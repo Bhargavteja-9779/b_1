@@ -12,12 +12,13 @@ class Data:
     pass
 
 
-def prepare_data(cfg, log):
+def prepare_data(cfg, log, featuresets=None):
+    """Load raw data, build causal features (for `featuresets`, default: all in cfg) and the per-seed splits."""
     d = Data()
     d.raws = {h: load_hospital(h, cfg["data_dir"], cfg["processed_dir"], cfg["patient_fraction"], 0) for h in HOSPITALS}
     d.septic = {h: r.septic() for h, r in d.raws.items()}
     d.feats = {}
-    for fs in cfg["featuresets"]:
+    for fs in (cfg["featuresets"] if featuresets is None else featuresets):
         d.feats[fs] = {}
         for h, r in d.raws.items():
             F, names, pid, t = build_features(r, fs)

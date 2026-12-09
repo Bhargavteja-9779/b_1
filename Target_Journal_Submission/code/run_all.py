@@ -38,6 +38,7 @@ def main():
     if not a.skip_train:
         P.run_training(cfg, data, log)
     if not a.skip_experiments:
+        del data; import gc; gc.collect()                     # free feature matrices before the worker pool starts
         from src.training.runner import run_experiments
         run_experiments(cfg, cfg_path, log, a.workers)
     from src.statistics import analysis

@@ -1,1 +1,1 @@
-{"n_params": 0, "train_seconds": 9.346999831905123e-06, "infer_s_per_1k_rows": 9.767630910258864e-06, "peak_rss_mb": 667.58984375, "rss_increase_mb": 0.0, "model": "sirs", "featureset": "full", "source": "B", "seed": 23}
+{"n_params": 0, "train_seconds": 1.5982999684638344e-05, "infer_s_per_1k_rows": 1.1028245622422724e-05, "peak_rss_mb": 656.58203125, "rss_increase_mb": 0.0, "model": "sirs", "featureset": "full", "source": "B", "seed": 23}
