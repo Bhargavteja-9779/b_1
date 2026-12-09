@@ -1,0 +1,96 @@
+journal,pubmed_ta,n_articles_window,n_sampled,n_with_dates,median,q1,q3,p90,share_le72
+Frontiers in Immunology,Front Immunol,7579,300,300,76.0,52,115,166,0.453
+Frontiers in Plant Science,Front Plant Sci,4671,300,300,62.0,41,89,112,0.637
+Frontiers in Public Health,Front Public Health,8454,300,300,71.0,48,104,142,0.51
+Frontiers in Medicine,Front Med (Lausanne),8205,300,300,76.0,52,105,154,0.48
+Frontiers in Neuroscience,Front Neurosci,1250,300,300,70.0,48,103,146,0.533
+Frontiers in Oncology,Front Oncol,6312,300,300,84.0,53,129,178,0.41
+Frontiers in Genetics,Front Genet,1056,300,300,75.0,53,119,173,0.47
+Frontiers in Cell and Developmental Biology,Front Cell Dev Biol,1077,300,300,65.5,47,93,144,0.58
+Frontiers in Bioengineering and Biotechnology,Front Bioeng Biotechnol,1393,300,300,73.0,52,106,152,0.497
+Frontiers in Physiology,Front Physiol,1419,300,300,67.5,44,97,132,0.543
+Frontiers in Pharmacology,Front Pharmacol,3793,300,300,74.5,49,111,148,0.493
+Frontiers in Cardiovascular Medicine,Front Cardiovasc Med,2704,300,300,89.5,63,144,200,0.357
+Frontiers in Neuroinformatics,Front Neuroinform,63,63,63,88,65,116,169,0.333
+Frontiers in Artificial Intelligence,Front Artif Intell,1244,300,300,80.0,56,116,169,0.417
+Frontiers in Digital Health,Front Digit Health,955,300,300,88.0,56,131,174,0.407
+Frontiers in Microbiology,Front Microbiol,4042,300,300,61.0,43,91,119,0.633
+Frontiers in Psychiatry,Front Psychiatry,3089,300,300,83.0,56,130,182,0.397
+Frontiers in Aging Neuroscience,Front Aging Neurosci,845,300,300,82.5,57,120,168,0.417
+Frontiers in Endocrinology,Front Endocrinol (Lausanne),3382,300,300,70.0,44,101,155,0.533
+Frontiers in Neurology,Front Neurol,3090,300,300,93.0,65,126,171,0.333
+Frontiers in Cellular and Infection Microbiology,Front Cell Infect Microbiol,1977,300,300,77.5,50,112,157,0.457
+Frontiers in Human Neuroscience,Front Hum Neurosci,702,300,300,79.0,58,113,158,0.453
+Frontiers in Molecular Biosciences,Front Mol Biosci,498,300,300,61.5,41,97,133,0.61
+Bioinformatics (OUP),Bioinformatics,1267,300,265,156,111,209,261,0.068
+Briefings in Bioinformatics (OUP),Brief Bioinform,927,300,299,125,89,161,218,0.154
+GigaScience (OUP),Gigascience,112,112,107,198,136,252,318,0.121
+JAMIA (OUP),J Am Med Inform Assoc,317,300,293,123,88,166,220,0.15
+JAMIA Open (OUP),JAMIA Open,319,300,295,150,84,239,322,0.18
+Bioinformatics Advances (OUP),Bioinform Adv,481,300,293,126,95,160,200,0.14
+Database (OUP),Database (Oxford),76,76,76,168.5,132,232,318,0.013
+NAR Genomics and Bioinformatics (OUP),NAR Genom Bioinform,257,257,256,152.0,115,202,251,0.059
+Computers in Biology and Medicine (Elsevier),Comput Biol Med,1242,300,295,158,93,239,333,0.146
+Artificial Intelligence in Medicine (Elsevier),Artif Intell Med,229,229,229,278,169,383,464,0.004
+Journal of Biomedical Informatics (Elsevier),J Biomed Inform,238,238,238,148.0,113,186,233,0.029
+Computer Methods and Programs in Biomedicine (Elsevier),Comput Methods Programs Biomed,705,300,300,175.0,128,230,305,0.03
+Medical Image Analysis (Elsevier),Med Image Anal,693,300,300,240.0,166,324,458,0.007
+Computational and Structural Biotechnology Journal (Elsevier),Comput Struct Biotechnol J,541,300,298,90.0,66,117,142,0.352
+Patterns (Cell Press),Patterns (N Y),118,118,118,166.5,127,209,280,0.025
+iScience (Cell Press),iScience,4865,300,299,188,143,253,336,0.037
+Scientific Reports (Springer Nature),Sci Rep,56536,300,297,128,79,187,292,0.205
+Scientific Data (Springer Nature),Sci Data,2766,300,300,174.5,132,227,293,0.023
+Communications Biology (Springer Nature),Commun Biol,2367,300,298,233.5,177,314,398,0.02
+Communications Medicine (Springer Nature),Commun Med (Lond),849,300,300,267.0,206,359,473,0.02
+npj Digital Medicine (Springer Nature),NPJ Digit Med,1204,300,300,164.0,116,234,313,0.073
+Journal of Cheminformatics (BMC),J Cheminform,261,261,260,133.0,107,173,241,0.046
+BMC Bioinformatics (BMC),BMC Bioinformatics,467,300,300,140.0,97,222,337,0.107
+BMC Medical Informatics and Decision Making (BMC),BMC Med Inform Decis Mak,678,300,299,177,99,351,606,0.1
+BMC Medical Research Methodology (BMC),BMC Med Res Methodol,329,300,300,169.0,119,272,413,0.063
+Journal of Translational Medicine (BMC),J Transl Med,1636,300,300,113.0,78,158,212,0.217
+BMC Medicine (BMC),BMC Med,926,300,299,172,135,216,290,0.017
+Critical Care (BMC),Crit Care,361,300,299,67,53,85,111,0.619
+Journal of NeuroEngineering and Rehabilitation (BMC),J Neuroeng Rehabil,400,300,300,163.0,111,240,352,0.063
+Genome Biology (BMC),Genome Biol,595,300,300,278.5,205,382,530,0.003
+IEEE Journal of Biomedical and Health Informatics,IEEE J Biomed Health Inform,1822,300,0,,,,,
+IEEE Transactions on Neural Systems and Rehabilitation Engineering,IEEE Trans Neural Syst Rehabil Eng,403,300,0,,,,,
+IEEE Transactions on Biomedical Engineering,IEEE Trans Biomed Eng,754,300,0,,,,,
+IEEE Transactions on Neural Networks and Learning Systems,IEEE Trans Neural Netw Learn Syst,1268,300,0,,,,,
+Journal of Medical Internet Research (JMIR),J Med Internet Res,1647,300,299,142,98,203,272,0.161
+JMIR Medical Informatics (JMIR),JMIR Med Inform,559,300,299,176,138,231,287,0.087
+JMIR mHealth and uHealth (JMIR),JMIR Mhealth Uhealth,310,300,299,271,187,369,460,0.04
+JMIR AI (JMIR),JMIR AI,223,223,222,166.0,118,240,362,0.104
+PLOS Computational Biology,PLoS Comput Biol,1369,300,274,180.5,139,246,332,0.018
+PLOS ONE,PLoS One,22993,300,286,178.5,119,250,318,0.08
+Neural Networks (Elsevier),Neural Netw,2308,300,300,202.0,142,293,392,0.007
+Frontiers in Big Data,Front Big Data,140,140,140,76.0,52,115,164,0.471
+Frontiers in Bioinformatics,Front Bioinform,390,300,300,69.0,49,103,141,0.533
+Frontiers in Radiology,Front Radiol,150,150,150,75.5,56,103,136,0.48
+Frontiers in Nutrition,Front Nutr,3566,300,300,71.0,50,106,147,0.513
+Frontiers in Drug Discovery,Front Drug Discov (Lausanne),3,3,0,,,,,
+Frontiers in Agronomy,Front Agron,0,0,0,,,,,
+Frontiers in Marine Science,Front Mar Sci,1,1,0,,,,,
+Frontiers in Computational Neuroscience,Front Comput Neurosci,179,179,179,77,52,111,174,0.458
+Frontiers in Behavioral Neuroscience,Front Behav Neurosci,220,220,220,73.5,51,115,161,0.486
+Frontiers in Psychology,Front Psychol,8264,300,300,83.0,55,126,179,0.427
+Frontiers in Toxicology,Front Toxicol,259,259,259,73,48,101,132,0.498
+Frontiers in Veterinary Science,Front Vet Sci,2539,300,300,66.0,48,93,133,0.597
+Frontiers in Synaptic Neuroscience,Front Synaptic Neurosci,22,22,22,58.0,40,95,126,0.545
+Frontiers in Robotics and AI,Front Robot AI,355,300,300,75.5,54,105,158,0.47
+Frontiers in Neurorobotics,Front Neurorobot,104,104,104,72.5,44,101,129,0.5
+Annals of Intensive Care (Springer Nature),Ann Intensive Care,179,179,140,115.0,87,164,203,0.129
+Journal of Intensive Care (BMC),J Intensive Care,100,100,100,77.0,56,107,138,0.43
+Intensive Care Medicine Experimental (Springer Nature),Intensive Care Med Exp,163,163,163,108,81,149,196,0.178
+Critical Care Explorations (SCCM),Crit Care Explor,206,206,0,,,,,
+Respiratory Research (BMC),Respir Res,541,300,300,109.0,83,156,214,0.167
+Cardiovascular Diabetology (BMC),Cardiovasc Diabetol,484,300,300,63.0,48,86,127,0.617
+Biomarker Research (BMC),Biomark Res,81,81,81,115,76,152,210,0.21
+Journal of Hematology and Oncology (BMC),J Hematol Oncol,54,54,53,87,59,107,143,0.415
+Molecular Cancer (BMC),Mol Cancer,179,179,170,127.0,90,168,222,0.135
+European Heart Journal Digital Health (OUP),Eur Heart J Digit Health,249,249,247,118,89,157,208,0.109
+Alzheimers Research and Therapy (BMC),Alzheimers Res Ther,370,300,300,115.5,89,168,239,0.137
+Journal of Neuroinflammation (BMC),J Neuroinflammation,460,300,297,106,73,145,193,0.249
+Environment International (Elsevier),Environ Int,1004,300,300,113.0,93,149,196,0.1
+Science of the Total Environment (Elsevier),Sci Total Environ,2095,300,279,110,84,158,231,0.133
+Frontiers in Environmental Science,Front Environ Sci,0,0,0,,,,,
+Frontiers in Earth Science,Front Earth Sci,0,0,0,,,,,
