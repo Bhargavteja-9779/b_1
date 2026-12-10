@@ -50,7 +50,7 @@ def summarize_cov(cov, cfg):
 
 def summarize_robust(raw, cfg):
     r = raw[raw.exp.isin(["E4_thin", "E4_noise"])].copy(); r = _kind(r)
-    base = raw[(raw.exp == "E1") & raw.method.isin(r.method.unique()) & raw.seed.isin(r.seed.unique()) & (raw.alpha == cfg["alpha_primary"])].copy()
+    base = raw[(raw.exp == "E1") & raw.featureset.isin(r.featureset.unique()) & raw.method.isin(r.method.unique()) & raw.seed.isin(r.seed.unique()) & (raw.alpha == cfg["alpha_primary"])].copy()
     base["perturb"] = "none"; base["exp"] = "E4_base"; base = _kind(base)
     both = pd.concat([base[r.columns.intersection(base.columns)], r], ignore_index=True)
     both = both[both.alpha == cfg["alpha_primary"]]

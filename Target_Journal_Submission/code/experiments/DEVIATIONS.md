@@ -26,4 +26,6 @@ looking at full-run results is listed in the section "Post-result changes" (empt
 
 ## Post-result changes
 
-(none yet)
+| ID | Where | Change | Reason / effect |
+|---|---|---|---|
+| P1 | `src/statistics/analysis.py::summarize_robust` | The unperturbed baseline row (`perturb = none`) of `summary_robustness.csv` was built from E1 rows of *both* feature sets (full and physio) because the feature-set filter was missing; it is now restricted to the feature set(s) present in the perturbation runs (full). Analysis stage re-run (`run_all.py --mode full --skip-train --skip-experiments`); no model was retrained and no experiment re-run. | Found during the manuscript claim–evidence audit (round 1) when the baseline SRC FAI (0.176) disagreed with the E1 value on the same seeds (0.210). Affects only the `none` rows of `summary_robustness.csv`, `table7_perturbation_cross.csv`, the baseline marker in fig9 (b, c) and the robustness block of `metrics.json`; all other results are unchanged. Not a test-set peek: the change fixes an aggregation error and could not favour any hypothesis. |
