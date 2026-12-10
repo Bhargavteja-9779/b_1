@@ -7,7 +7,7 @@ def methods(doc, r, cfg):
     doc.h("Study design and reporting", 2)
     doc.p("We performed a retrospective, simulation-based deployment study on two open ICU data sets. A sepsis early-warning model is developed at a *source* hospital S and deployed unchanged at a *target* hospital T "
           "with a fixed alert threshold. The question is how that threshold should be set at T when only *unlabeled* score streams (collected in \"silent mode\") are available. "
-          "The design, hypotheses, estimands and statistical plan were written and committed to the project repository before any model was trained (pre-registration file, version 1.0). "
+          "The design, hypotheses, estimands and statistical plan were written and committed to the project repository before any model was trained (protocol file PREREGISTRATION.md, version 1.0). "
           "Clarifications and changes made before results were inspected, and any change made afterwards, are logged in a deviations file (see Declarations). "
           "Reporting follows the TRIPOD+AI statement [@tripodai2024] (checklist in Additional file 1).")
     doc.h("Data", 2)

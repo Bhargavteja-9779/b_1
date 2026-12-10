@@ -25,19 +25,18 @@ def abstract(doc, r, cfg):
     h1 = r.t("H1_gbdt"); t2b = r.t("H2b_gbdt"); t2c = r.t("H2c_gbdt"); t4 = r.t("H4_gbdt")
     lo, hi, pbs = _be(r)
     doc.h("Abstract", 1)
-    doc.p("**Background.** Sepsis early-warning scores often lose discrimination when they move to another hospital, but the operational question is how many non-septic patients are alerted at the chosen threshold. "
-          "Before go-live, hospitals can run a model in silent mode, where scores are available but outcome labels are not. We asked how far a source-calibrated threshold deviates from its nominal false-alert incidence (FAI) at a new hospital and whether the threshold can be set without labels with a finite-sample guarantee.")
-    doc.p(f"**Methods.** Pre-registered, retrospective, simulation-based deployment study on the two public hospital systems of the PhysioNet/Computing in Cardiology Challenge 2019 ({n_st:,} ICU stays). "
-          f"Four score generators (SIRS rule, logistic regression, LightGBM, GRU) were trained at one hospital and deployed at the other. Thresholds were chosen from the source calibration split (SRC), from the unlabeled target pool by quantile matching (UQ), importance weighting (IW), "
-          f"a prevalence-bounded rule (PB) and a version with a Dvoretzky–Kiefer–Wolfowitz slack (PB-DKW), from labeled target patients (LOCAL) or from the target test set (oracle). The primary outcome was patient-level FAI (alert in a stay without sepsis) at nominal α = {a:.2f}; "
-          f"the secondary outcome was timely sensitivity (alert 1–24 h before onset). We used {len(cfg['seeds'])} patient-level resampling seeds, cluster bootstraps and Holm-adjusted exact tests.")
-    doc.p(f"**Results.** With LightGBM, the SRC threshold gave FAI {r.ms('gbdt','within','SRC','fai')} within hospital but {r.ms('gbdt','cross','SRC','fai')} across hospitals (confirmatory H1 met for all three trainable models; Holm p = {r.p(h1['p_holm'])}). "
-          f"UQ was close to nominal on average (FAI {r.ms('gbdt','cross','UQ','fai')}) but without a guarantee: coverage P(FAI ≤ α) was {f(r.c('gbdt','cross','UQ',0)[0],2)} with the full silent pool. "
-          f"PB-DKW reached coverage ≥ 0.95 in {t2b['k']} of {t2b['n']} cells (H2b met) at FAI {r.ms('gbdt','cross','PB-DKW','fai')}, at a cost of {f(t2c['effect'])} (95 % CI {f(t2c['ci'][0])}–{f(t2c['ci'][1])}) in timely sensitivity relative to the oracle (H2c met). "
-          f"Labeled local calibration overtook PB-DKW between {lo} and {hi} labeled patients. The pre-registered prediction that PB-DKW coverage would fall when pool prevalence exceeds π~max~ was not supported (coverage {f(t4['cov_06'],2)} and {f(t4['cov_25'],2)} at 6 % and 25 %).")
-    doc.p("**Conclusions.** In two hospitals, a threshold calibrated at the source hospital did not deliver its nominal false-alert incidence at the other. "
-          "A prevalence-bounded rule applied to the unlabeled silent-mode scores kept FAI below the nominal level with a finite-sample guarantee, at a measurable cost in sensitivity; in these data about 50–100 labeled patients sufficed for labeled local calibration to match it. "
-          "Evidence is limited to two US hospital systems, rule-derived Sepsis-3 labels and retrospective data; prospective and multi-site validation are required.")
+    doc.p("**Background.** Sepsis early-warning scores lose discrimination when moved to another hospital, but the operational question is how many non-septic patients will be alerted at the chosen threshold. "
+          "Before go-live, a model can run in silent mode: scores exist, outcome labels do not. We asked how far a source-calibrated threshold deviates from its nominal false-alert incidence (FAI) at a new hospital, and whether a label-free threshold can carry a finite-sample guarantee.")
+    doc.p(f"**Methods.** Pre-specified retrospective simulation of silent-mode deployment on the two public hospital systems of the PhysioNet/Computing in Cardiology Challenge 2019 ({n_st:,} ICU stays). Four score generators (SIRS rule, logistic regression, LightGBM, GRU) were trained at one hospital and deployed at the other. "
+          f"Thresholds came from source calibration data (SRC), unlabeled target scores (quantile matching, UQ; importance weighting; a prevalence-bounded rule with a Dvoretzky–Kiefer–Wolfowitz slack, PB-DKW), labeled target patients, or the target test set (oracle). "
+          f"The primary outcome was patient-level FAI (alert in a stay without sepsis) at nominal α = {a:.2f}; the secondary outcome was timely sensitivity (alert 1–24 h before onset). Ten resampling seeds; Holm-adjusted tests.")
+    doc.p(f"**Results.** For LightGBM, the SRC threshold gave FAI {r.ms('gbdt','within','SRC','fai')} within hospital and {r.ms('gbdt','cross','SRC','fai')} across hospitals (H1 met for all three trainable models; Holm p = {r.p(h1['p_holm'])}). "
+          f"UQ was near nominal on average (FAI {r.ms('gbdt','cross','UQ','fai')}) but without a guarantee: coverage P(FAI ≤ α) was {f(r.c('gbdt','cross','UQ',0)[0],2)}. "
+          f"PB-DKW had coverage ≥ 0.95 in {t2b['k']} of {t2b['n']} cells (FAI {r.ms('gbdt','cross','PB-DKW','fai')}), at a cost of {f(t2c['effect'])} (95 % CI {f(t2c['ci'][0])}–{f(t2c['ci'][1])}) in timely sensitivity relative to the oracle. "
+          f"Labeled local calibration overtook PB-DKW at {lo}–{hi} labeled patients. The prediction that PB-DKW coverage would fall when pool prevalence exceeds the assumed bound was not supported.")
+    doc.p("**Conclusions.** In two hospitals, a source-calibrated threshold did not deliver its nominal false-alert incidence at the other. "
+          "A prevalence-bounded rule using only unlabeled silent-mode scores kept FAI below nominal with a finite-sample guarantee, at a measurable cost in sensitivity; about 50–100 labeled patients sufficed for labeled calibration to match it. "
+          "Evidence is limited to two US hospital systems and retrospective data; prospective multi-site validation is required.")
     doc.p("**Keywords:** sepsis; early warning score; dataset shift; threshold calibration; alert fatigue; silent deployment; false alert incidence; finite-sample guarantee", size=10)
 
 
@@ -59,7 +58,7 @@ def discussion(doc, r, cfg, fig, tab):
     doc.p(f"Labeled local calibration with an exact binomial bound needed only {lo}–{hi} labeled patients to match the sensitivity of PB-DKW with the whole silent pool ({f(pbs)}), "
           "because FAI depends only on the whole-stay status of the non-septic majority. PB-DKW is therefore not a replacement for labeled local calibration. It addresses a different time point: the first silent-mode days, in which no label exists. "
           f"With π~max~ = {cfg['pi_max']:.2f}, α = {a:.2f} and δ = {cfg['delta']:.2f}, it needs at least {nmin} completed stays in the pool before it can issue any alert.")
-    doc.p("The pre-registered prediction that coverage would fall when the true prevalence exceeds π~max~ (H4) was not supported. The identity behind the bound explains this: a higher share of septic stays tends to raise the pool's alert incidence, which raises the threshold. "
+    doc.p("The pre-specified prediction that coverage would fall when the true prevalence exceeds π~max~ (H4) was not supported. The identity behind the bound explains this: a higher share of septic stays tends to raise the pool's alert incidence, which raises the threshold. "
           "The guarantee is sufficient, not necessary, and a violation requires septic stays that rarely alert, which we showed only with a synthetic unit test. We report this negative result because it limits how the bound should be described: it is robust in these data, not in general.")
     doc.h("Relation to previous work", 2)
     doc.p("Previous multicentre and external-validation studies quantified the loss of discrimination when sepsis models move between hospitals [@wong2021; @moor2023; @burger2024; @jamano2026_esmv2] and examined remedies that use labeled target data, such as fine-tuning or retraining [@moor2023; @npjdm2026_shift; @medrxiv2026_retrain]. "
@@ -94,14 +93,14 @@ def limitations_block(doc, r, cfg):
         "**Conservativeness.** PB-DKW is far below the nominal level (FAI " + r.ms('gbdt', 'cross', 'PB-DKW', 'fai') + ") because of two slacks (prevalence bound and DKW), which we regard as the price of the guarantee, not as an optimised result.",
         "**Pool and test noise.** For the labeled rules the finite silent pool (about 4,000 patients) and the test set (about 3,000 patients) differ in FAI; coverage of LOCAL-CP was below the nominal value for this reason (deviation D7, disclosed in the deviations file).",
         "**Simple score generators; no fairness analysis.** We did not tune models beyond defaults and did not evaluate subgroups by sex, age or race; we examined only ICU-type shift.",
-        "**Pre-registration is internal.** The plan is time-stamped in a version-controlled repository, not in an external registry, and one full-data pilot configuration was inspected before the full run (D14).",
+        "**Pre-specification is internal.** The plan is time-stamped in a version-controlled repository, not in an external registry, and one full-data pilot configuration was inspected before the full run (D14).",
         "**Modest absolute performance; no clinical outcomes.** Even at the oracle threshold, timely sensitivity was " + r.ms('gbdt', 'cross', 'ORACLE', 'sens') + " and patient-level PPV " + r.ms('gbdt', 'cross', 'ORACLE', 'ppv') + " at FAI " + f"{r.alpha:.2f}" + ". We make no claim that these score generators are clinically useful; the study concerns how a threshold should be set for a given score. We did not measure the effect of alerts on clinician behaviour or patient outcomes."])
 
 
 def conclusions(doc, r, cfg):
     a = r.alpha
     doc.h("Conclusions", 1)
-    doc.p(f"In a pre-registered comparison on two open hospital data sets, a threshold calibrated at a source hospital to a false-alert incidence of {a:.2f} did not deliver that incidence at the other hospital, in any of three trained score generators. "
+    doc.p(f"In a pre-specified comparison on two open hospital data sets, a threshold calibrated at a source hospital to a false-alert incidence of {a:.2f} did not deliver that incidence at the other hospital, in any of three trained score generators. "
           "A prevalence-bounded rule with a Dvoretzky–Kiefer–Wolfowitz slack, which uses only unlabeled silent-mode scores, held the incidence below the nominal level in every cell tested, at a measurable cost in sensitivity, "
           "and a small number of labeled patients made labeled local calibration preferable. Hospitals that deploy transported sepsis scores should treat the threshold as a quantity to be re-established locally, "
           "and silent-mode scores can bound the false-alert burden before any outcome labels exist. Prospective and multi-site validation is needed before the procedure is used clinically.")

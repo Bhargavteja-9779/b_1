@@ -10,10 +10,10 @@ rd = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False)
 
 # --------------------------------------------------------------------------------------------- Additional file 1: TRIPOD+AI crosswalk
 TRIPOD = [
-    ("Title", "Title page", "Identifies the study as a pre-registered evaluation of threshold calibration for sepsis early-warning scores. TRIPOD+AI is applied to an evaluation (model-transport) study of existing score generators, not to the development of a new clinical prediction model."),
+    ("Title", "Title page", "Identifies the study as a pre-specified evaluation of threshold calibration for sepsis early-warning scores. TRIPOD+AI is applied to an evaluation (model-transport) study of existing score generators, not to the development of a new clinical prediction model."),
     ("Abstract", "Abstract", "Structured abstract (Background, Methods, Results, Conclusions). The journal's exact abstract format could not be retrieved and is unverified."),
     ("Background and rationale", "Background", "Clinical problem (alert burden after transport), silent-mode setting, prior work."),
-    ("Objectives", "Background (Objectives)", "RQ1–RQ5 and hypotheses H1–H4 (pre-registered)."),
+    ("Objectives", "Background (Objectives)", "RQ1–RQ5 and hypotheses H1–H4 (pre-specified)."),
     ("Source of data", "Methods: Data", "PhysioNet/CinC 2019 training sets A and B; retrospective; open access, CC BY 4.0."),
     ("Participants; eligibility; setting", "Methods: Data; Table 1", "All stays in the public sets; no exclusions; two US hospital systems; dates not available in the data."),
     ("Data preparation and quality", "Methods: Features; Additional file 4", "Leakage audit (duplicate series, split overlap); causal features with unit tests; forward-fill and missingness indicators."),
@@ -29,7 +29,7 @@ TRIPOD = [
     ("Performance measures", "Methods: Alert policies; Statistical analysis", "FAI, timely sensitivity, alert rate, PPV, lead time, normalized utility, AUROC, AUPRC, ECE, Brier."),
     ("Statistical analysis; hypotheses", "Methods: Statistical analysis; Additional file 4", "Six confirmatory tests with Holm correction; all others exploratory; deviations log."),
     ("Ethical approval", "Declarations", "Secondary analysis of public de-identified data; formal exemption statement to be confirmed by the author."),
-    ("Open science: protocol, code, data", "Declarations; Additional file 4", "Internal time-stamped pre-registration (repository commit); code and results archive; public repository URL and DOI to be added by the author."),
+    ("Open science: protocol, code, data", "Declarations; Additional file 4", "Internal time-stamped protocol (repository commit); code and results archive; public repository URL and DOI to be added by the author."),
     ("Patient and public involvement", "Declarations", "None."),
     ("Participant flow and data description", "Results: Cohort; Table 1; Fig. 2", "Counts computed from the files; they differ slightly from numbers quoted in the Challenge paper."),
     ("Model performance and uncertainty", "Results; Tables 2–9; Additional file 2", "Means (SD) over seeds; cluster-bootstrap intervals in result files."),

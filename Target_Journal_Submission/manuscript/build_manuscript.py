@@ -17,7 +17,7 @@ RES = os.path.join(HERE, "..", "code", "results"); FIG = os.path.join(RES, "figu
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 cfg = yaml.safe_load(open(os.path.join(HERE, "..", "code", "config", "default.yaml")))
 PREREG_COMMIT = "ff33d26"
-TITLE = "Silent-mode calibration of alert thresholds for sepsis early-warning scores transported between hospitals: a pre-registered two-hospital evaluation with a finite-sample false-alert bound"
+TITLE = "Silent-mode calibration of alert thresholds for sepsis early-warning scores transported between hospitals: a pre-specified two-hospital evaluation with a finite-sample false-alert bound"
 SHORT = "Silent-mode threshold calibration for sepsis alerts"
 
 # --------------------------------------------------------------------- numbering in order of first citation in the text
@@ -48,20 +48,20 @@ CAPTIONS = {
     "dataset": "(a) Cohorts and event rates in the two hospitals. (b) Observation density of selected variables by hospital (hospital-specific measurement processes).",
     "roc": "Hour-level discrimination of the score generators within and across hospitals (ROC and precision–recall curves; mean over seeds).",
     "gap": "Transport gap of the source-calibrated threshold (SRC). (a) False-alert incidence (FAI) within and across hospitals against the nominal level α. (b) Timely sensitivity and alert burden. Points are seed-level values, bars the mean.",
-    "methods": "Threshold rules under cross-hospital deployment (LightGBM, α = 0.10): false-alert incidence and timely sensitivity by method. Points are seed-level values.",
-    "cov": "Coverage P(FAI ≤ α) over silent-pool resamples as a function of the pool size n (LightGBM, cross-hospital, α = 0.10, π~max~ = 0.15, δ = 0.05). The dashed line marks the nominal coverage 1 − δ.",
+    "methods": "Threshold rules under cross-hospital deployment for the four score generators (columns), nominal α = 0.10 (dashed line): false-alert incidence (top) and timely sensitivity (bottom); mean ± SD over 10 seeds. LOCAL-CP uses the whole pool as labeled sample; ORACLE is not deployable.",
+    "cov": "Coverage P(FAI ≤ α) over pool resamples as a function of the sample size n for (a) cross-hospital and (b) within-hospital deployment, and (c) the mean timely sensitivity of the rules (cross-hospital). LightGBM, α = 0.10, π~max~ = 0.15, δ = 0.05; mean ± SD over seeds and directions (SD clipped to [0, 1]). Dotted line: 1 − δ = 0.95. PB-DKW issues no alert for n < 208 (sensitivity 0).",
     "frontier": "(a) Sensitivity–FAI curves of the oracle thresholds with the operating points of the rules. (b) Timely sensitivity of labeled local calibration (LOCAL-CP) against the number of labeled target patients, with the sensitivity of PB-DKW using the entire silent pool.",
-    "ablation": "Ablation of the components of PB-DKW (a, b) and sensitivity to the alert policy (c, d). UQ-hour: hour-level quantile matching; UQ: patient-level quantile matching; PB: prevalence bound; PB-DKW: adds the DKW slack. P2 uses a 12-h cooldown.",
+    "ablation": "Ablation of PB-DKW (LightGBM, cross-hospital, α = 0.10): (a) false-alert incidence and (b) timely sensitivity as components are added (UQ hour: hour-level quantile matching; UQ patient: patient-level quantile matching; PB: prevalence bound; PB-DKW: adds the DKW slack). (c) Alerts per 100 patient-days of the same thresholds replayed under policy P2 with cooldown R. Mean ± SD over 10 seeds.",
     "rob": "Robustness. (a) Mean FAI as a function of the true prevalence π′ of the silent pool (dotted line: general bound α(1 − π~max~)/(1 − π′)). (b) Target-hospital laboratory measurements thinned. (c) Gaussian sensor noise added to the target hospital vitals. Five seeds in (b) and (c).",
-    "sub": "ICU-type shift within the hospital (SICU→MICU and MICU→SICU, LightGBM): false-alert incidence by threshold rule, with the silent pool taken from the deployment unit or from the calibration unit.",
+    "sub": "ICU-type shift within hospital (MICU→SICU and SICU→MICU, LightGBM): (a) false-alert incidence and (b) timely sensitivity by threshold rule; PB-DKW and LOCAL-CP use a pool from the deployment unit or from the calibration unit (upward triangle: calibration-unit pool). Mean ± SD over 10 seeds.",
     "eff": "Computational cost of the score generators and of the threshold rules (median over seeds).",
-    "err": "False-alert incidence by stay-length tertile for the oracle, SRC and PB-DKW thresholds (LightGBM, cross-hospital).",
+    "err": "False-alert incidence of the SRC, PB-DKW and oracle thresholds (LightGBM, cross-hospital) by (a) ICU type, (b) stay-length tertile and (c) observation-density tertile.",
 }
 TCAP = {
     "t1": "Cohort characteristics computed from the public PhysioNet/CinC 2019 training sets.",
     "t2": "Hour-level discrimination (AUROC, AUPRC) for training hospital → test hospital, mean (SD) over 10 seeds.",
     "t3": f"Source-calibrated threshold (SRC) within and across hospitals at α = {a:.2f}; mean (SD) over 10 seeds. FAI: false-alert incidence among non-septic stays; |FAI−α|: absolute deviation from the nominal level.",
-    "t10": "Confirmatory tests (pre-registered family of six, Holm correction).",
+    "t10": "Confirmatory tests (pre-specified family of six, Holm correction).",
     "t4": f"Threshold rules under cross-hospital deployment (LightGBM, α = {a:.2f}); mean (SD) over 10 seeds. Runs with FAI ≤ α: percentage of seed × direction runs (n = 20) with FAI at or below α.",
     "t5": f"Coverage P(FAI ≤ α) over silent/labeled pool resamples by pool size n (cross-hospital, α = {a:.2f}; π~max~ = {cfg['pi_max']:.2f}, δ = {cfg['delta']:.2f}; LightGBM); mean (SD) over seeds and directions. PB-DKW issues no alert below the minimum pool size (FAI and sensitivity are zero there by construction).",
     "t6": "Coverage of PB-DKW when the true prevalence π′ of the pool is varied (LightGBM, cross-hospital), by assumed bound π~max~.",
@@ -147,7 +147,7 @@ def main(skip_pdf=False):
     doc.bullets(["**Additional file 1.** TRIPOD+AI crosswalk (item → section) and reporting statement.",
                  "**Additional file 2.** Supplementary tables and figures (other models, feature set, policy sensitivity, perturbations, ICU-type subgroup, GRU training curves, forest plot).",
                  "**Additional file 3.** Literature search record, reference audit and claim–evidence audit.",
-                 "**Additional file 4.** Pre-registration and deviations log (frozen at commit " + PREREG_COMMIT + ")."])
+                 "**Additional file 4.** Protocol (PREREGISTRATION.md) and deviations log (frozen at commit " + PREREG_COMMIT + ")."])
     path = os.path.join(OUT, "manuscript.docx"); doc.save(path); json.dump(doc.cite_order, open(os.path.join(OUT, "cite_order.json"), "w"))
     print("saved", path, "figures", doc.fig_n, "tables", doc.tab_n, "references", len(doc.cite_order))
     if doc.fig_n != len(FIG_ORDER) or doc.tab_n != len(TAB_ORDER):

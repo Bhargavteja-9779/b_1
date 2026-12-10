@@ -193,10 +193,10 @@ def fig_coverage(cfg, res, fdir):
         for meth, pm, dl in spec:
             q = pick(model, kind, meth, pm, dl)
             if q.empty: continue
-            ax.errorbar(q.x, q.coverage_mean, yerr=q.coverage_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth)
+            ax.errorbar(q.x, q.coverage_mean, yerr=[np.minimum(q.coverage_sd, q.coverage_mean), np.minimum(q.coverage_sd, 1 - q.coverage_mean)], color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth)   # SD clipped to the [0, 1] range
         ax.axhline(0.95, color="#333333", lw=0.8, ls=":"); ax.set_ylim(-0.03, 1.08)
         ax.set_xticks(range(len(order))); ax.set_xticklabels(labels, fontsize=6.5); ax.set_xlabel("Sample size n (patients)"); ax.set_title(f"{MNAME[model]}, {kind}-hospital", fontsize=8)
-    axs[0].set_ylabel("Coverage  P(FAI ≤ α)"); axs[0].legend(frameon=False, fontsize=6, loc="center right")
+    axs[0].set_ylabel("Coverage  P(FAI ≤ α)"); axs[0].legend(frameon=False, fontsize=6, loc="lower left")
     ax = axs[2]
     for meth, pm, dl in spec[:2] + spec[4:]:
         q = pick("gbdt", "cross", meth, pm, dl)
@@ -241,7 +241,7 @@ def fig_ablation(cfg, res, fdir):
     if mk.empty: return
     a = cfg["alpha_primary"]
     d = mk[(mk.featureset == "full") & (mk.kind == "cross") & (mk.alpha == a) & (mk.model == "gbdt")]
-    steps = [("UQ-hour", "hour-level\nquantile"), ("UQ", "patient-level\nUQ"), ("PB", "+ bound\n(PB)"), ("PB-DKW", "+ DKW\n(PB-DKW)")]
+    steps = [("UQ-hour", "UQ\nhour"), ("UQ", "UQ\npatient"), ("PB", "+ bound\n(PB)"), ("PB-DKW", "+ DKW\n(PB-DKW)")]
     fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7))
     for ax, (col, lab) in zip(axs[:2], (("fai", "False-alert incidence"), ("sens", "Timely sensitivity"))):
         for k, (m, name) in enumerate(steps):
@@ -253,7 +253,7 @@ def fig_ablation(cfg, res, fdir):
         ax.set_title("GBDT, cross-hospital, first-alert policy" if col == "fai" else "", fontsize=7.5)
     ax = axs[2]
     if not sens.empty:
-        s = sens[(sens.model == "gbdt") & (sens.kind == "cross") & (sens.exp == "E7_cooldown")]
+        s = sens[(sens.featureset == "full") & (sens.model == "gbdt") & (sens.kind == "cross") & (sens.exp == "E7_cooldown")]
         for meth in ["SRC", "PB-DKW", "ORACLE"]:
             q = s[s.method == meth].sort_values("key")
             if len(q): ax.errorbar(q.key, q.rate_mean, yerr=q.rate_sd, color=COL[meth], marker=MK[meth], ms=5, lw=1, capsize=2, label=meth)
@@ -280,8 +280,8 @@ def fig_robustness(cfg, res, fdir):
         xs = np.linspace(cfg["prevalence_grid"][0], cfg["prevalence_grid"][-1], 50)
         ax.plot(100 * xs, al * (1 - cfg["pi_max"]) / (1 - xs), color="#888888", lw=0.9, ls=":", label="bound α(1−π~max~)/(1−π′)".replace("~", ""))
         ax.axhline(al, color="#ec4647", lw=0.8, ls="--")
-        ax.set_xlabel("True pool prevalence π′ (%); π~max~ = 15 %".replace("~", "")); ax.set_ylabel("Mean false-alert incidence"); ax.legend(frameon=False, fontsize=5.8, loc="upper right")
-        ax.set_title("Prevalence shift (GBDT, cross)", fontsize=7.8)
+        ax.set_xlabel("True pool prevalence π′ (%)"); ax.set_ylabel("Mean false-alert incidence"); ax.legend(frameon=False, fontsize=5.8, loc="upper right")
+        ax.set_title("Prevalence shift (π$_{max}$ = 15 %)", fontsize=7.8)
     handles = {}
     for ax, kind, xl in zip(axs[1:], ("thin", "noise"), ("Laboratory observations kept (fraction)", "Gaussian noise on vitals (× SD)")):
         if rob.empty: continue
@@ -292,7 +292,7 @@ def fig_robustness(cfg, res, fdir):
             q["lv"] = q.perturb.map(lambda s: 1.0 if (s == "none" and kind == "thin") else (0.0 if s == "none" else float(s.split("=")[1])))
             q = q[(q.exp == "E4_base") | q.perturb.str.startswith(kind)].sort_values("lv")
             h = ax.errorbar(q.lv, q.fai_mean, yerr=q.fai_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth); handles[meth] = h
-        ax.axhline(al, color="#ec4647", lw=0.8, ls="--"); ax.set_xlabel(xl); ax.set_title(f"{'Lab-observation thinning' if kind == 'thin' else 'Vital-sign noise'} (GBDT, cross)", fontsize=7.8)
+        ax.axhline(al, color="#ec4647", lw=0.8, ls="--"); ax.set_xlabel(xl); ax.set_title(f"{'Lab thinning' if kind == 'thin' else 'Vital-sign noise'} (GBDT, cross)", fontsize=7.8)
         if kind == "thin": ax.invert_xaxis(); ax.set_ylabel("False-alert incidence")
     axs[2].legend(handles=[Line2D([], [], marker=MK[m_], color=COL[m_], ls="-", ms=4.5, lw=1, label=m_) for m_ in ["SRC", "UQ", "PB", "PB-DKW", "ORACLE"]], frameon=False, fontsize=6, loc="center right")
     for ax, l in zip(axs, "abc"): _panel(ax, l)
@@ -303,19 +303,19 @@ def fig_robustness(cfg, res, fdir):
 def fig_subgroup(cfg, res, fdir):
     sg = _rd(res, "summary_subgroup.csv")
     if sg.empty: return
-    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.6)); methods = list(dict.fromkeys(sg.method))
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1)); methods = list(dict.fromkeys(sg.method))
     for ax, (col, lab) in zip(axs, (("fai", "False-alert incidence"), ("sens", "Timely sensitivity"))):
         for j, pert in enumerate(sorted(sg.perturb.unique())):
             for k, meth in enumerate(methods):
                 r = sg[(sg.model == "gbdt") & (sg.perturb == pert) & (sg.method == meth)]
                 if r.empty: continue
                 base = meth.split("(")[0]
-                ax.errorbar(j * (len(methods) + 1) + k, r[col + "_mean"].iloc[0], yerr=r[col + "_sd"].iloc[0], fmt=MK.get(base, "o"), color=COL.get(base, "#888"), ms=5, capsize=2, lw=1)
+                ax.errorbar(j * (len(methods) + 1) + k, r[col + "_mean"].iloc[0], yerr=r[col + "_sd"].iloc[0], fmt=("^" if (base == "PB-DKW" and "cal-unit" in meth) else MK.get(base, "o")), color=COL.get(base, "#888"), ms=5, capsize=2, lw=1)
         ax.set_xticks([j * (len(methods) + 1) + (len(methods) - 1) / 2 for j in range(len(sg.perturb.unique()))]); ax.set_xticklabels(sorted(sg.perturb.unique())); ax.set_ylabel(lab)
         if col == "fai": ax.axhline(cfg["alpha_primary"], color="#ec4647", lw=0.8, ls="--")
-    axs[0].legend(handles=[Line2D([], [], marker=MK.get(m.split("(")[0], "o"), color=COL.get(m.split("(")[0], "#888"), ls="", label=m) for m in methods], frameon=False, fontsize=5.6, loc="upper right")
+    fig.legend(handles=[Line2D([], [], marker=("^" if (m.startswith("PB-DKW") and "cal-unit" in m) else MK.get(m.split("(")[0], "o")), color=COL.get(m.split("(")[0], "#888"), ls="", label=m) for m in methods], frameon=False, fontsize=5.6, loc="lower center", ncol=3)
     for ax, l in zip(axs, "ab"): _panel(ax, l)
-    fig.tight_layout(); _save(fig, fdir, "fig10_subgroup")
+    fig.tight_layout(rect=(0, 0.16, 1, 1)); _save(fig, fdir, "fig10_subgroup")
 
 
 # ----------------------------------------------------------------------------- Fig 11: computational efficiency
