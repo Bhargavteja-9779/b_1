@@ -106,6 +106,17 @@ def af3():
     d.p("Each headline claim was recomputed from the raw per-run result files by code independent of the text generator (`manuscript/claim_audit.py`).")
     ca = rd(f"{SUP}/claim_evidence_audit.csv")[["id", "section", "claim", "recomputed", "status"]]
     d.table(ca, "Claim–evidence audit.", font_size=7, col_widths=[1.2, 2.4, 6.3, 5.0, 1.1])
+    d.h("D. Number-provenance scan and independent re-computation", 2)
+    pv = pd.read_csv(f"{SUP}/number_provenance.csv") if os.path.exists(f"{SUP}/number_provenance.csv") else pd.DataFrame()
+    d.p("Every numeral in the manuscript text (Abstract to Conclusions, captions included; reference markers and figure/table/hypothesis labels removed) was searched in the machine-generated result files and the configuration, verbatim or as a rounded value (also ×100 for percentages) (`manuscript/number_provenance.py`). "
+        "This is a necessary, not a sufficient, check: it shows that a number occurs in the results, not that it is attached to the right quantity; the claim–evidence audit above does the latter for the headline claims. "
+        f"Unmatched numerals: {len(pv)}" + ("" if pv.empty else " (" + "; ".join(f"{a} in “…{b.strip()}…”" for a, b in zip(pv.numeral, pv.context)) + "). 40,336 is the sum of the two hospitals' stay counts (20,336 + 20,000) computed by the code.") + " ")
+    import glob
+    ic = [pd.read_csv(f) for f in sorted(glob.glob(f"{RES}/independent_check_*.csv"))]
+    if ic:
+        ic = pd.concat(ic)
+        d.p(f"An independent plain-loop re-implementation of FAI, timely sensitivity and the SRC and PB-DKW thresholds (`code/tools/independent_check.py`) was compared with the pipeline in {len(ic)} cells "
+            f"({ic.model.nunique()} score generators × {ic.seed.nunique()} seeds × 4 transport directions × 2 rules): maximum absolute difference {max(ic.abs_diff_fai.max(), ic.abs_diff_sens.max()):.1e}.")
     d.save(f"{SUP}/Additional_file_3_search_and_audits.docx")
 
 
