@@ -17,6 +17,16 @@ def _win(r):
     return f"{min(dd.values()):.3f}–{max(dd.values()):.3f} (SRC, PB-DKW, ORACLE)"
 
 
+def _seed_view(r, cfg):
+    """Seeds in which PB-DKW met coverage >= 0.95 in every (direction, n >= 1000) cell, and the one-sided exact 95 % lower bound for the proportion of seeds."""
+    from scipy.stats import beta
+    c = r.covcells
+    c = c[(c.exp == "COV") & (c.method == "PB-DKW") & (c.model == "gbdt") & (c.featureset == "full") & np.isclose(c.alpha, r.alpha) & np.isclose(c.pi_max, cfg["pi_max"])
+          & np.isclose(c.delta, cfg["delta"]) & ((c.n_req >= 1000) | (c.n_req == 0))]
+    ok = c.groupby("seed").cell_ok.min(); k, n = int((ok == 1).sum()), int(len(ok))
+    return k, n, (float(beta.ppf(0.05, k, n - k + 1)) if k > 0 else 0.0)
+
+
 def results(doc, r, cfg, fig, tab, place=lambda *k: None):
     f, pc = r.f, r.pct
     a = r.alpha; D = r.ds.set_index("hospital")
@@ -52,15 +62,17 @@ def results(doc, r, cfg, fig, tab, place=lambda *k: None):
     doc.p(f"Table {tab['t4']} and Fig. {fig['methods']} compare the threshold rules for LightGBM under cross-hospital deployment (α = {a:.2f}). "
           f"**Unlabeled quantile matching (UQ)** landed close to the nominal incidence on average (FAI {gb('cross','UQ','fai')}) with timely sensitivity {gb('cross','UQ','sens')}, close to the target oracle ({gb('cross','ORACLE','sens')}), "
           f"but it has no guarantee: FAI was at or below α in only {meet('UQ')} % of seed × direction runs, and across silent-pool resamples coverage P(FAI ≤ α) was {f(r.c('gbdt','cross','UQ',0)[0],2)} when the whole pool was used (Table {tab['t5']}, Fig. {fig['cov']}a). "
-          f"**Importance weighting (IW)** removed only a small part of the transport gap (FAI {gb('cross','IW','fai')}; reduction in |FAI − α| relative to SRC {f(r.pair[(r.pair.model=='gbdt')&(r.pair.featureset=='full')&(r.pair.method=='IW')].absdev_gain_vs_SRC.iloc[0])}). "
+          f"**Importance weighting (IW)** removed only a small part of the transport gap (FAI {gb('cross','IW','fai')}; reduction in |FAI − α| relative to SRC, exploratory comparison {f(r.pair[(r.pair.model=='gbdt')&(r.pair.featureset=='full')&(r.pair.method=='IW')].absdev_gain_vs_SRC.iloc[0])}). "
           f"**The prevalence-bounded rules** were conservative by construction: PB gave FAI {gb('cross','PB','fai')} and PB-DKW {gb('cross','PB-DKW','fai')} against the nominal {a:.2f}, and they were the only label-free rules whose FAI was at or below α in {meet('PB')} % (PB) and {meet('PB-DKW')} % (PB-DKW) of seed × direction runs. "
           f"Coverage of PB-DKW was {f(r.c('gbdt','cross','PB-DKW',0,pi_max=cfg['pi_max'],delta=cfg['delta'])[0],2)} at every silent-pool size (Fig. {fig['cov']}), trivially so below the minimum size at which it issues any alert; with π~max~ = {cfg['pi_max']:.2f} and δ = {cfg['delta']:.2f} it cannot issue any alert for n < {int(np.ceil(np.log(1/cfg['delta'])/(2*(a*(1-cfg['pi_max']))**2)))} stays "
           f"(the slack ε~n~ then exceeds α(1 − π~max~)), and its sensitivity rose from {f(r.c('gbdt','cross','PB-DKW',500,pi_max=cfg['pi_max'],delta=cfg['delta'],col='mean_sens')[0],2)} at n = 500 to {f(r.c('gbdt','cross','PB-DKW',0,pi_max=cfg['pi_max'],delta=cfg['delta'],col='mean_sens')[0],2)} with the whole pool. "
+          f"Patient-level positive predictive value (share of alerted stays that were septic) was {gb('cross','SRC','ppv')} for SRC, {gb('cross','UQ','ppv')} for UQ, {gb('cross','PB-DKW','ppv')} for PB-DKW and {gb('cross','ORACLE','ppv')} for the oracle, because the conservative rules alert fewer non-septic stays. "
           f"PB without the DKW slack reached coverage {f(r.c('gbdt','cross','PB',100,pi_max=cfg['pi_max'])[0],2)} at n = 100 and ≥ 0.95 from n = {_first_ok(r, cfg)} onward.")
     t2b, t2c = r.t("H2b_gbdt"), r.t("H2c_gbdt")
     o05 = r.m("gbdt", "cross", "ORACLE", "sens", 0.05); o05f = r.m("gbdt", "cross", "ORACLE", "fai", 0.05)
     doc.p(f"Confirmatory test H2b was met: PB-DKW attained coverage ≥ 0.95 in {t2b['k']} of {t2b['n']} (direction × seed × n ≥ 1,000) cells (proportion {f(t2b['frac_cells'],2)}, exact 95 % CI {f(t2b['ci'][0],3)}–{f(t2b['ci'][1],3)}; Holm-adjusted p = {r.p(t2b['p_holm'])}); "
-          f"the test can only reject at this cell count because 0.95^{t2b['n']} is small, and the mean FAI in these cells was far below α. "
+          f"the test treats the cells as independent, which they are not (they share seeds, test patients and nested pools), and with coverage 1.00 in every cell it can hardly fail to reject. We therefore also counted seeds, the independent replication units: "
+          f"PB-DKW met coverage ≥ 0.95 in every cell in {_seed_view(r, cfg)[0]} of {_seed_view(r, cfg)[1]} seeds (one-sided exact 95 % lower confidence bound for the proportion of seeds {f(_seed_view(r, cfg)[2], 2)}). Mean FAI in these cells was far below α. "
           f"H2c (cost) was also met: averaged over the four directions, timely sensitivity was {f(t2c['pbdkw_mean'])} for PB-DKW against {f(t2c['oracle_mean'])} for the target oracle, a difference of {f(t2c['effect'])} (95 % CI {f(t2c['ci'][0])}–{f(t2c['ci'][1])}; Holm-adjusted p = {r.p(t2c['p_holm'])}). "
           f"The cost is largely slack rather than a worse ranking of patients: PB-DKW's operating point lies on the same sensitivity–FAI curve as the oracle thresholds (Fig. {fig['frontier']}a). "
           f"The oracle for α = 0.05 reaches FAI {f(o05f[0])} with timely sensitivity {f(o05[0])}, close to PB-DKW at α = {a:.2f} (FAI {f(r.m('gbdt','cross','PB-DKW','fai')[0])}, sensitivity {f(r.m('gbdt','cross','PB-DKW','sens')[0])}).")

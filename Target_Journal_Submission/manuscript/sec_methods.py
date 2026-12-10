@@ -68,7 +68,7 @@ def methods(doc, r, cfg):
           "(H1, three tests) one-sided exact Wilcoxon signed-rank tests of larger |FAI − α| of SRC under cross-hospital than within-hospital deployment for LR, GBDT and GRU; "
           "(H2b) an exact one-sided binomial test of whether the proportion of (direction, seed, n ≥ 1,000) cells in which PB-DKW attains coverage ≥ 0.95 exceeds 0.95 (GBDT); "
           "(H2c) a Wilcoxon test of the timely-sensitivity cost of PB-DKW relative to ORACLE (GBDT); and (H4) a one-sided Wilcoxon test that PB-DKW coverage is higher at π′ = 6 % than at π′ = 25 % when π~max~ = 15 % (GBDT). "
-          "All other comparisons are exploratory and labeled as such. Negative and null results are reported.")
+          "All other comparisons are exploratory and labeled as such. Seeds capture variability from patient splits and model training within the two hospitals; they do not capture variability between hospitals, so inferences are conditional on these two hospitals and the two transport directions. Negative and null results are reported.")
     doc.h("Implementation", 2)
     doc.p("All steps run from one command (`run_all.py --mode full`), on CPU only (4 cores); a `--mode quick` run on a 15 % subsample verifies the pipeline. Software versions and hardware are saved with the results. "
           "Unit tests cover the causal features, the utility metric, threshold selection (including ties), the PB identity and the guarantee on synthetic data, and the statistical helpers.")

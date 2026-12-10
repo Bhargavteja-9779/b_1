@@ -107,6 +107,10 @@ t = {x["id"]: x for x in st}
 add("C25", "Methods/Statistics", "Six confirmatory tests, Holm-adjusted; smallest attainable exact Wilcoxon p with 10 pairs is 2/2^10 -> 0.00098 raw (one-sided: 1/2^10)", f"raw {t['H1_gbdt']['p']:.6f}; holm {t['H1_gbdt']['p_holm']:.5f}", "raw = 1/1024 and holm = 6 x raw", abs(t["H1_gbdt"]["p"] - 1 / 1024) < 1e-9 and abs(t["H1_gbdt"]["p_holm"] - 6 / 1024) < 1e-9)
 add("C26", "Results/H1", "H1 met for all three trainable models after Holm", ", ".join(f"{k}:{t[k]['significant_holm_0.05']}" for k in ('H1_lr', 'H1_gbdt', 'H1_gru')), "all True", all(t[k]["significant_holm_0.05"] for k in ("H1_lr", "H1_gbdt", "H1_gru")))
 add("C27", "Results/H4", "H4 not supported (Holm p = 1)", f"p_holm {t['H4_gbdt']['p_holm']:.2f}", "not significant", not t["H4_gbdt"]["significant_holm_0.05"])
+rb = pd.read_csv(f"{RES}/summary_robustness.csv")
+b0 = rb[(rb.model == "gbdt") & (rb.kind == "cross") & (rb.method == "SRC") & (rb.perturb == "none")].fai_mean.iloc[0]
+e1v = seedmean(e1("gbdt", "SRC")[e1("gbdt", "SRC").seed.isin([11, 23, 37, 41, 59])], "cross", "fai").mean()
+add("C28", "Results/RQ4 (post-result change P1)", "Unperturbed baseline of the robustness summary equals E1 (full feature set) on the same seeds", f"summary {b0:.4f}; E1 {e1v:.4f}", "difference < 1e-6", abs(b0 - e1v) < 1e-6)
 # ------------------------------------------------------------------ leakage
 for h in ("A", "B"):
     pass

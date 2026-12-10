@@ -2,7 +2,7 @@
 """One-command reproduction.
 
     python run_all.py --mode quick     # pipeline verification on a 15% subsample, 2 seeds (minutes)
-    python run_all.py --mode full      # the complete pre-registered experiment (CPU: a few hours)
+    python run_all.py --mode full      # the complete pre-registered experiment (CPU, 4 cores: about 45 minutes)
 
 Steps: download (if needed) -> leakage audit -> train & score -> experiments E1-E8 -> statistics -> tables -> figures.
 Every number in tables/figures/manuscript is read from files written under results_dir.

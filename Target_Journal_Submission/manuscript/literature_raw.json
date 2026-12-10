@@ -637,5 +637,37 @@
    "Tie\u2010Yan Liu"
   ],
   "abstract": "Gradient Boosting Decision Tree (GBDT) is a popular machine learning algorithm, and has quite a few effective implementations such as XGBoost and pGBRT. Although many engineering optimizations have been adopted in these implementations, the efficiency and scalability are still unsatisfactory when the feature dimension is high and data size is large. A major reason is that for each feature, they need to scan all the data instances to estimate the information gain of all possible split points, which is very time consuming. To tackle this problem, we propose two novel techniques: Gradient-based One-Side Sampling (GOSS) and Exclusive Feature Bundling (EFB). With GOSS, we exclude a significant proportion of data instances with small gradients, and only use the rest to estimate the information gain. We prove that, since the data instances with larger gradients play a more important role in the computation of information gain, GOSS can obtain quite accurate estimation of the information gain with a much smaller data size. With EFB, we bundle mutually exclusive features (i.e., they rarely take nonzero values simultaneously), to reduce the number of features. We prove that finding the optimal bundling of exclusive features is NP-hard, but a greedy algorithm can achieve quite good approximation ratio (and thus can effectively reduce the number of features without hurting the accuracy of split point determination by much). We call our new GBDT implementation with GOSS and EFB LightGBM. Our experiments on multiple public datasets show that, LightGBM speeds up the training process of conventional GBDT by up to over 20 times while achieving almost the same accuracy."
+ },
+ "pac_labelshift2024": {
+  "resolved": true,
+  "openalex_id": "https://openalex.org/W4387839216",
+  "doi": "https://doi.org/10.48550/arxiv.2310.12964",
+  "title": "PAC Prediction Sets Under Label Shift",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "type": "conference-paper",
+  "cited_by": 25,
+  "authors": [
+   "Si, Wenwen",
+   "Sangdon Park",
+   "Insup Lee",
+   "Edgar Dobriban",
+   "Osbert Bastani"
+  ],
+  "abstract": "Prediction sets capture uncertainty by predicting sets of labels rather than individual labels, enabling downstream decisions to conservatively account for all plausible outcomes. Conformal inference algorithms construct prediction sets guaranteed to contain the true label with high probability. These guarantees fail to hold in the face of distribution shift, which is precisely when reliable uncertainty quantification can be most useful. We propose a novel algorithm for constructing prediction sets with PAC guarantees in the label shift setting. This method estimates the predicted probabilities of the classes in a target domain, as well as the confusion matrix, then propagates uncertainty in these estimates through a Gaussian elimination algorithm to compute confidence intervals for importance weights. Finally, it uses these intervals to construct prediction sets. We evaluate our approach on five datasets: the CIFAR-10, ChestX-Ray and Entity-13 image datasets, the tabular CDC Heart dataset, and the AGNews text dataset. Our algorithm satisfies the PAC guarantee while producing smaller, more informative, prediction sets compared to several baselines."
+ },
+ "epr2026": {
+  "resolved": true,
+  "openalex_id": "https://openalex.org/W7225864225",
+  "doi": "https://doi.org/10.1007/s41060-026-01359-4",
+  "title": "Exact prevalence regions: finite-sample uncertainty quantification, threshold decisions, and monitoring for class-prevalence analytics under prior probability shift",
+  "year": 2026,
+  "venue": "International Journal of Data Science and Analytics",
+  "type": "article",
+  "cited_by": 1,
+  "authors": [
+   "Seyed Armin Hosseini"
+  ],
+  "abstract": "Many analytics decisions consume class prevalences rather than individual labels: the market share of a sentiment, the case burden of a disease, the drift state of a deployed model. Quantification methods estimate the prevalence vector of an unlabeled batch under prior probability shift, but they return point estimates, and their uncertainty companions, resting on large-sample approximations, resampling, or a prior, carry no finite-sample frequentist guarantee. I introduce exact prevalence regions (EPR): confidence regions obtained by inverting exact Monte Carlo two-sample tests against reference samples drawn from held-out, class-conditional calibration pools. Because prior probability shift makes each null hypothesis exactly simulable, the region is finite-sample valid for any classifier, any permutation-symmetric statistic, and any sample size, marginally over calibration sampling; the exchangeability the test uses is derived from the sampling assumptions, and the cost of its failure under within-batch dependence is measured. The same construction yields exact one-sided tests for threshold decisions and a day-over-day monitoring workflow whose representability alarm flags batches that leave the label-shift family. Across 18 datasets and more than 300,000 evaluation bags, against audited bootstrap, delta-method, and Bayesian baselines, EPR held its nominal level wherever the shift assumption held by construction, including 0.950 on all 5000 official bags of the 28-class LeQua 2022 task, where bootstrap coverage spanned 0.030\u20130.974 across implementations and seeds. The cost is width, 1.13\u20131.43 times the delta method\u2019s outside rare-class regimes, and reduced power in threshold decisions; both are quantified and distilled into practitioner guidance."
  }
 }

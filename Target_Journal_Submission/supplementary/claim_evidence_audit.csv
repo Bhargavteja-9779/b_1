@@ -31,3 +31,4 @@ C24,Results/Error analysis,"FAI increases with stay-length tertile for ORACLE, S
 C25,Methods/Statistics,"Six confirmatory tests, Holm-adjusted; smallest attainable exact Wilcoxon p with 10 pairs is 2/2^10 -> 0.00098 raw (one-sided: 1/2^10)",raw 0.000977; holm 0.00586,raw = 1/1024 and holm = 6 x raw,PASS
 C26,Results/H1,H1 met for all three trainable models after Holm,"H1_lr:True, H1_gbdt:True, H1_gru:True",all True,PASS
 C27,Results/H4,H4 not supported (Holm p = 1),p_holm 1.00,not significant,PASS
+C28,Results/RQ4 (post-result change P1),Unperturbed baseline of the robustness summary equals E1 (full feature set) on the same seeds,summary 0.2103; E1 0.2103,difference < 1e-6,PASS

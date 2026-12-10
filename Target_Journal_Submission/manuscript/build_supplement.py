@@ -59,12 +59,23 @@ S_TABLES = [
     ("tableS_methods_sirs_cross.csv", "Threshold rules under cross-hospital deployment, SIRS rule (integer scores: nominal levels often unreachable)."),
     ("tableS_methods_gbdt_within.csv", "Threshold rules under within-hospital deployment, LightGBM (mean (SD) over 10 seeds)."),
     ("tableS_physio_featureset_cross.csv", "Feature set *physio* (without measurement-process features), cross-hospital, five seeds."),
-    ("tableS_sensitivity_policy.csv", "Sensitivity analyses (LightGBM, cross-hospital): cooldown R, detection window, π~max~, δ."),
+    ("tableS_sensitivity_policy.csv", "Sensitivity analyses (LightGBM, cross-hospital): cooldown R and detection window."),
     ("tableS_coverage_pbdkw_by_model.csv", "Coverage of PB-DKW with the whole silent pool by model and deployment."),
     ("tableS_subgroup.csv", "ICU-type shift within hospital (MICU/SICU), by threshold rule and source of the silent pool."),
     ("table7_perturbation_cross.csv", "Measurement-intensity (thinning) and sensor-noise perturbations of the target hospital, cross-hospital, five seeds."),
 ]
 S_FIGS = [("fig3b_gru_training.png", "GRU training and validation loss by seed."), ("fig13_forest.png", "Forest plot of the confirmatory tests.")]
+
+
+def pi_delta_table():
+    import yaml
+    from ms_numbers import R
+    r = R(RES); cfg = yaml.safe_load(open("../code/config/default.yaml")); rows = []
+    for pm in cfg["pi_max_grid"]:
+        rows.append(["π~max~", f"{pm:.2f}"] + [f"{r.c('gbdt','cross','PB-DKW',0,pi_max=pm,delta=cfg['delta'],col=c)[0]:.3f}" for c in ("coverage", "mean_fai", "mean_sens")])
+    for dl in sorted(r.cov[(r.cov.exp == "COV") & (r.cov.method == "PB-DKW")].delta.dropna().unique()):
+        rows.append(["δ", f"{dl:.2f}"] + [f"{r.c('gbdt','cross','PB-DKW',0,pi_max=cfg['pi_max'],delta=dl,col=c)[0]:.3f}" for c in ("coverage", "mean_fai", "mean_sens")])
+    return pd.DataFrame(rows, columns=["Parameter", "Value", "Coverage P(FAI ≤ α)", "Mean FAI", "Mean timely sensitivity"])
 
 
 def af2():
@@ -73,6 +84,7 @@ def af2():
     for i, (f, cap) in enumerate(S_TABLES, 1):
         df = rd(f"{TAB}/{f}")
         d.table(df, f"{cap}", font_size=7, label=f"S{i}")
+    d.table(pi_delta_table(), "PB-DKW with the whole silent pool for different prevalence bounds π~max~ (δ = 0.05) and confidence levels δ (π~max~ = 0.15); LightGBM, cross-hospital, α = 0.10; mean over seeds and directions.", font_size=8, label=f"S{len(S_TABLES)+1}")
     for i, (f, cap) in enumerate(S_FIGS, 1):
         d.figure(f"{FIG}/{f}", cap, width_cm=15.0, label=f"S{i}")
     d.save(f"{SUP}/Additional_file_2_supplementary_tables_figures.docx")

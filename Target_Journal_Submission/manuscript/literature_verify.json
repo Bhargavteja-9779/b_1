@@ -1019,5 +1019,40 @@
  },
  "ke2017_lgbm": {
   "doi": ""
+ },
+ "pac_labelshift2024": {
+  "doi": "10.48550/arxiv.2310.12964",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "pubdate": "2024-05-31"
+ },
+ "epr2026": {
+  "doi": "10.1007/s41060-026-01359-4",
+  "biblio": {
+   "volume": "22",
+   "issue": "1",
+   "first_page": "381",
+   "last_page": null
+  },
+  "pubdate": "2026-11-12",
+  "crossref": {
+   "title": "Exact prevalence regions: finite-sample uncertainty quantification, threshold decisions, and monitoring for class-prevalence analytics under prior probability shift",
+   "container": "International Journal of Data Science and Analytics",
+   "year": 2026,
+   "volume": "22",
+   "issue": "1",
+   "page": null,
+   "authors": [
+    [
+     "Hosseini",
+     "Seyed Armin"
+    ]
+   ],
+   "n_authors": 1
+  }
  }
 }
