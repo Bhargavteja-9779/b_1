@@ -88,15 +88,15 @@ class Doc:
     def page_break(self): self.d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     # ---------------------------------------------------------------- figures and tables
-    def figure(self, path, caption, width_cm=16.0):
-        self.fig_n += 1
+    def figure(self, path, caption, width_cm=16.0, label=None):
+        self.fig_n += 1; label = label or str(self.fig_n)
         self.d.add_picture(path, width=Cm(width_cm)); self.d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-        c = self.d.add_paragraph(); self._runs(c, f"**Fig. {self.fig_n}** " + self.cite(caption), size=9.5); c.paragraph_format.line_spacing = 1.0
-        return self.fig_n
+        c = self.d.add_paragraph(); self._runs(c, f"**Fig. {label}** " + self.cite(caption), size=9.5); c.paragraph_format.line_spacing = 1.0
+        return label
 
-    def table(self, df, caption, font_size=8, col_widths=None, note=None, landscape=False):
-        self.tab_n += 1
-        cap = self.d.add_paragraph(); self._runs(cap, f"**Table {self.tab_n}** " + self.cite(caption), size=9.5); cap.paragraph_format.keep_with_next = True; cap.paragraph_format.line_spacing = 1.0
+    def table(self, df, caption, font_size=8, col_widths=None, note=None, landscape=False, label=None):
+        self.tab_n += 1; label = label or str(self.tab_n)
+        cap = self.d.add_paragraph(); self._runs(cap, f"**Table {label}** " + self.cite(caption), size=9.5); cap.paragraph_format.keep_with_next = True; cap.paragraph_format.line_spacing = 1.0
         t = self.d.add_table(rows=1, cols=len(df.columns)); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
         for i, c in enumerate(df.columns):
             cell = t.rows[0].cells[i]; cell.text = ""; para = cell.paragraphs[0]; self._runs(para, str(c), size=font_size, bold=True)
@@ -114,7 +114,7 @@ class Doc:
             n = self.d.add_paragraph(); self._runs(n, note, size=8.5); n.paragraph_format.line_spacing = 1.0
         else:
             self.d.add_paragraph().paragraph_format.space_after = Pt(2)
-        return self.tab_n
+        return label
 
     def references(self, ref_text):
         self.h("References", 1)

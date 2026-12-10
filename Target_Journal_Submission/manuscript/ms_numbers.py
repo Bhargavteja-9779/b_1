@@ -54,4 +54,11 @@ class R:
             d = d[d[col_].isna()] if v is None else d[np.isclose(d[col_].astype(float), v)]
         return (np.nan, np.nan) if d.empty else (float(d[col + "_mean"].iloc[0]), float(d[col + "_sd"].iloc[0]))
 
+    def m5(self, model, kind, method, col, seeds, alpha=None, fs="full"):
+        """Mean over `seeds` of the seed-level value (directions of `kind` averaged within seed), from raw_results.csv."""
+        a = self.alpha if alpha is None else alpha
+        e = self.raw[(self.raw.exp == "E1") & (self.raw.featureset == fs) & (self.raw.model == model) & (self.raw.method == method) & np.isclose(self.raw.alpha, a) & self.raw.seed.isin(seeds)]
+        e = e[(e.source == e.target) if kind == "within" else (e.source != e.target)]
+        return float(e.groupby("seed")[col].mean().mean())
+
     def t(self, tid): return self.stats[tid]

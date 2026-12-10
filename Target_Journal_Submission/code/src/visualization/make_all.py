@@ -180,33 +180,33 @@ def fig_coverage(cfg, res, fdir):
     if cs.empty: return
     a = cfg["alpha_primary"]
     d = cs[(cs.featureset == "full") & (cs.exp == "COV") & (cs.alpha == a)]
-    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7))
-    sizes = sorted(x for x in d.n_req.unique() if x > 0); whole = max(sizes) * 2.0 if sizes else 4000
-    def xval(n): return whole if n == 0 else n
+    order = sorted(x for x in d.n_req.unique() if x > 0) + ([0] if (d.n_req == 0).any() else [])
+    pos = {n: i for i, n in enumerate(order)}; labels = ["all" if n == 0 else str(int(n)) for n in order]
     spec = [("PB-DKW", cfg["pi_max"], cfg["delta"]), ("PB", cfg["pi_max"], np.nan), ("UQ", np.nan, np.nan), ("LOCAL-plugin", np.nan, np.nan), ("LOCAL-CP", np.nan, cfg["delta"])]
+    def pick(model, kind, meth, pm, dl):
+        q = d[(d.model == model) & (d.kind == kind) & (d.method == meth)]
+        q = q[np.isclose(q.pi_max, pm)] if not np.isnan(pm) else q[q.pi_max.isna()]
+        q = q[np.isclose(q.delta, dl)] if not np.isnan(dl) else q[q.delta.isna()]
+        return q.assign(x=q.n_req.map(pos)).sort_values("x")
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.8))
     for ax, (model, kind) in zip(axs[:2], (("gbdt", "cross"), ("gbdt", "within"))):
         for meth, pm, dl in spec:
-            q = d[(d.model == model) & (d.kind == kind) & (d.method == meth)]
-            q = q[(q.pi_max == pm) | (q.pi_max.isna() & np.isnan(pm))] if not np.isnan(pm) else q[q.pi_max.isna()]
-            q = q[(q.delta == dl) | (q.delta.isna() & np.isnan(dl))] if not np.isnan(dl) else q[q.delta.isna()]
-            q = q.sort_values("n_req")
+            q = pick(model, kind, meth, pm, dl)
             if q.empty: continue
-            x = [xval(n) for n in q.n_req]; ax.errorbar(x, q.coverage_mean, yerr=q.coverage_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth)
-        ax.axhline(0.95, color="#333333", lw=0.8, ls=":"); ax.set_xscale("log"); ax.set_ylim(-0.03, 1.05)
-        ticks = sizes + [whole]; ax.set_xticks(ticks); ax.set_xticklabels([str(int(s)) for s in sizes] + ["all"]); ax.minorticks_off()
-        ax.set_xlabel("Silent-pool size n (patients)"); ax.set_title(f"{MNAME[model]}, {kind}-hospital", fontsize=8)
+            ax.errorbar(q.x, q.coverage_mean, yerr=q.coverage_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth)
+        ax.axhline(0.95, color="#333333", lw=0.8, ls=":"); ax.set_ylim(-0.03, 1.08)
+        ax.set_xticks(range(len(order))); ax.set_xticklabels(labels, fontsize=6.5); ax.set_xlabel("Sample size n (patients)"); ax.set_title(f"{MNAME[model]}, {kind}-hospital", fontsize=8)
     axs[0].set_ylabel("Coverage  P(FAI ≤ α)"); axs[0].legend(frameon=False, fontsize=6, loc="center right")
     ax = axs[2]
     for meth, pm, dl in spec[:2] + spec[4:]:
-        q = d[(d.model == "gbdt") & (d.kind == "cross") & (d.method == meth)]
-        q = q[(q.pi_max == pm)] if not np.isnan(pm) else q[q.pi_max.isna()]
-        q = q[(q.delta == dl)] if not np.isnan(dl) else q[q.delta.isna()]
-        q = q.sort_values("n_req")
+        q = pick("gbdt", "cross", meth, pm, dl)
         if q.empty: continue
-        ax.plot([xval(n) for n in q.n_req], q.mean_sens_mean, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, label=meth)
-    ora = cs[(cs.model == "gbdt")]
-    ax.set_xscale("log"); ax.set_xticks(sizes + [whole]); ax.set_xticklabels([str(int(s)) for s in sizes] + ["all"]); ax.minorticks_off()
-    ax.set_xlabel("Silent-pool / labeled-sample size n"); ax.set_ylabel("Mean timely sensitivity"); ax.set_title("Cost: sensitivity (GBDT, cross)", fontsize=8)
+        ax.errorbar(q.x, q.mean_sens_mean, yerr=q.mean_sens_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth)
+    mk = _rd(res, "summary_main_by_kind.csv")
+    if not mk.empty:
+        o = mk[(mk.featureset == "full") & (mk.model == "gbdt") & (mk.kind == "cross") & (mk.alpha == a) & (mk.method == "ORACLE")]
+        if len(o): ax.axhline(o.sens_mean.iloc[0], color=COL["ORACLE"], lw=0.9, ls="--"); ax.text(0, o.sens_mean.iloc[0] + 0.008, "ORACLE", fontsize=6.5, color=COL["ORACLE"])
+    ax.set_xticks(range(len(order))); ax.set_xticklabels(labels, fontsize=6.5); ax.set_xlabel("Sample size n (patients)"); ax.set_ylabel("Timely sensitivity"); ax.set_title("Cost in sensitivity (GBDT, cross)", fontsize=8)
     for ax, l in zip(axs, "abc"): _panel(ax, l)
     fig.tight_layout(); _save(fig, fdir, "fig6_coverage")
 
@@ -241,7 +241,7 @@ def fig_ablation(cfg, res, fdir):
     if mk.empty: return
     a = cfg["alpha_primary"]
     d = mk[(mk.featureset == "full") & (mk.kind == "cross") & (mk.alpha == a) & (mk.model == "gbdt")]
-    steps = [("UQ-hour", "hour-level\nquantile"), ("UQ", "patient-level\nquantile (UQ)"), ("PB", "+ prevalence\nbound (PB)"), ("PB-DKW", "+ DKW slack\n(PB-DKW)")]
+    steps = [("UQ-hour", "hour-level\nquantile"), ("UQ", "patient-level\nUQ"), ("PB", "+ bound\n(PB)"), ("PB-DKW", "+ DKW\n(PB-DKW)")]
     fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7))
     for ax, (col, lab) in zip(axs[:2], (("fai", "False-alert incidence"), ("sens", "Timely sensitivity"))):
         for k, (m, name) in enumerate(steps):
@@ -266,15 +266,23 @@ def fig_ablation(cfg, res, fdir):
 # ----------------------------------------------------------------------------- Fig 9: robustness
 def fig_robustness(cfg, res, fdir):
     rob, cs = _rd(res, "summary_robustness.csv"), _rd(res, "summary_coverage.csv")
-    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7))
+    al = cfg["alpha_primary"]
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 3.0))
     ax = axs[0]
     if not cs.empty:
-        d = cs[(cs.exp == "COV_prev") & (cs.model == "gbdt") & (cs.method == "PB-DKW") & (cs.alpha == cfg["alpha_primary"])]
-        for pm, c in zip(sorted(d.pi_max.dropna().unique()), ["#9fc5e8", "#257de0", "#0b4f9c", "#06305e"]):
-            q = d[d.pi_max == pm].sort_values("pi_prime")
-            ax.plot(q.pi_prime * 100, q.coverage_mean, marker="v", color=c, ms=4, lw=1, label=f"π_max = {pm:.2f}")
-        ax.axhline(0.95, color="#333333", lw=0.8, ls=":"); ax.set_xlabel("True pool prevalence π′ (%)"); ax.set_ylabel("Coverage of PB-DKW  P(FAI ≤ α)"); ax.legend(frameon=False, fontsize=6)
-        ax.set_title("Prevalence-bound misspecification", fontsize=7.8)
+        d = cs[(cs.exp == "COV_prev") & (cs.model == "gbdt") & (cs.kind == "cross") & (cs.alpha == al)]
+        for meth, pm, dl, lab in (("UQ", np.nan, np.nan, "UQ"), ("PB", cfg["pi_max"], np.nan, "PB"), ("PB-DKW", cfg["pi_max"], cfg["delta"], "PB-DKW")):
+            q = d[d.method == meth]
+            q = q[np.isclose(q.pi_max, pm)] if not np.isnan(pm) else q[q.pi_max.isna()]
+            if not np.isnan(dl): q = q[np.isclose(q.delta, dl)]
+            q = q.sort_values("pi_prime")
+            ax.errorbar(100 * q.pi_prime, q.mean_fai_mean, yerr=q.mean_fai_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=lab)
+        xs = np.linspace(cfg["prevalence_grid"][0], cfg["prevalence_grid"][-1], 50)
+        ax.plot(100 * xs, al * (1 - cfg["pi_max"]) / (1 - xs), color="#888888", lw=0.9, ls=":", label="bound α(1−π~max~)/(1−π′)".replace("~", ""))
+        ax.axhline(al, color="#ec4647", lw=0.8, ls="--")
+        ax.set_xlabel("True pool prevalence π′ (%); π~max~ = 15 %".replace("~", "")); ax.set_ylabel("Mean false-alert incidence"); ax.legend(frameon=False, fontsize=5.8, loc="upper right")
+        ax.set_title("Prevalence shift (GBDT, cross)", fontsize=7.8)
+    handles = {}
     for ax, kind, xl in zip(axs[1:], ("thin", "noise"), ("Laboratory observations kept (fraction)", "Gaussian noise on vitals (× SD)")):
         if rob.empty: continue
         r = rob[(rob.model == "gbdt") & (rob.kind == "cross") & (rob.exp.isin(["E4_base", f"E4_{kind}"]))]
@@ -283,9 +291,10 @@ def fig_robustness(cfg, res, fdir):
             if q.empty: continue
             q["lv"] = q.perturb.map(lambda s: 1.0 if (s == "none" and kind == "thin") else (0.0 if s == "none" else float(s.split("=")[1])))
             q = q[(q.exp == "E4_base") | q.perturb.str.startswith(kind)].sort_values("lv")
-            ax.errorbar(q.lv, q.fai_mean, yerr=q.fai_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth)
-        ax.axhline(cfg["alpha_primary"], color="#ec4647", lw=0.8, ls="--"); ax.set_xlabel(xl); ax.set_title(f"{'Measurement-intensity' if kind == 'thin' else 'Sensor-noise'} shift at T (GBDT)", fontsize=7.8)
-        if kind == "thin": ax.invert_xaxis(); ax.set_ylabel("False-alert incidence"); ax.legend(frameon=False, fontsize=6)
+            h = ax.errorbar(q.lv, q.fai_mean, yerr=q.fai_sd, color=COL[meth], marker=MK[meth], ms=4.5, lw=1, capsize=1.5, label=meth); handles[meth] = h
+        ax.axhline(al, color="#ec4647", lw=0.8, ls="--"); ax.set_xlabel(xl); ax.set_title(f"{'Lab-observation thinning' if kind == 'thin' else 'Vital-sign noise'} (GBDT, cross)", fontsize=7.8)
+        if kind == "thin": ax.invert_xaxis(); ax.set_ylabel("False-alert incidence")
+    axs[2].legend(handles=[Line2D([], [], marker=MK[m_], color=COL[m_], ls="-", ms=4.5, lw=1, label=m_) for m_ in ["SRC", "UQ", "PB", "PB-DKW", "ORACLE"]], frameon=False, fontsize=6, loc="center right")
     for ax, l in zip(axs, "abc"): _panel(ax, l)
     fig.tight_layout(); _save(fig, fdir, "fig9_robustness")
 
