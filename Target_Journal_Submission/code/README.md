@@ -33,6 +33,6 @@ python run_all.py --mode full            # complete pre-specified experiment (ab
 ## Notes on reproducibility
 
 * Seeds control the patient-level split and model initialisation; thresholds and bootstrap/coverage resampling are seeded. CPU results can differ in the last decimals across BLAS/LightGBM builds and thread counts (`SMC_THREADS`); the headline conclusions do not depend on them.
-* The full run uses about 4 GB RAM per worker at peak; the runner builds features in the main process, frees them, then starts lightweight workers.
+* The runner builds features in the main process, frees them, then starts lightweight worker processes (an earlier version ran out of memory with 4 workers holding all features; peak memory was not profiled per process).
 * Raw data are not stored in the repository (`.gitignore`); `data/raw/physionet2019/MANIFEST_sha256.json` lists the SHA-256 of every downloaded file.
 * Software: Python 3.13, PyTorch 2.15 (CPU), LightGBM 4.7, scikit-learn 1.9 (see `requirements-lock.txt`, `results/hardware.json`).
