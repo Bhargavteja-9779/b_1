@@ -64,7 +64,7 @@ S_TABLES = [
     ("tableS_subgroup.csv", "ICU-type shift within hospital (MICU/SICU), by threshold rule and source of the silent pool."),
     ("table7_perturbation_cross.csv", "Measurement-intensity (thinning) and sensor-noise perturbations of the target hospital, cross-hospital, five seeds."),
 ]
-S_FIGS = [("fig3b_gru_training.png", "GRU training and validation loss by seed."), ("fig13_forest.png", "Forest plot of the confirmatory tests.")]
+S_FIGS = [("fig3b_gru_training.png", "GRU training and validation loss for the first seed (seed 11), by source hospital."), ("fig13_forest.png", "(a) Mean paired differences with 95 % bootstrap confidence intervals for the confirmatory tests that are mean differences (H1 for three models; H2c); the other two confirmatory tests, H2b (a proportion) and H4, are reported in the main text. Holm-adjusted p-values are printed beside each estimate. (b) Exploratory (not part of the confirmatory family): reduction in |FAI − α| relative to SRC for each threshold rule (LightGBM, cross-hospital; 95 % bootstrap confidence intervals over seeds).")]
 
 
 def pi_delta_table():

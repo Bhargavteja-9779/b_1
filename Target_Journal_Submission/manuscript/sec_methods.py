@@ -5,7 +5,7 @@ def methods(doc, r, cfg):
     s = cfg["split"]; a = cfg["alphas"]; seeds = len(cfg["seeds"])
     doc.h("Methods", 1)
     doc.h("Study design and reporting", 2)
-    doc.p("We performed a retrospective, simulation-based deployment study on two open ICU data sets. A sepsis early-warning model is developed at a *source* hospital S and deployed unchanged at a *target* hospital T "
+    doc.p("We performed a retrospective, simulation-based deployment study on two open intensive care unit (ICU) data sets. A sepsis early-warning model is developed at a *source* hospital S and deployed unchanged at a *target* hospital T "
           "with a fixed alert threshold. The question is how that threshold should be set at T when only *unlabeled* score streams (collected in \"silent mode\") are available. "
           "The design, hypotheses, estimands and statistical plan were written and committed to the project repository before any model was trained (protocol file PREREGISTRATION.md, version 1.0). "
           "Clarifications and changes made before results were inspected, and any change made afterwards, are logged in a deviations file (see Declarations). "
@@ -25,8 +25,8 @@ def methods(doc, r, cfg):
     doc.h("Features and models", 2)
     doc.p("All features are causal: the value at hour t uses rows ≤ t only (forward-filled values, hours since last observation, trailing 6-h minimum/maximum/mean and 6-h change for the eight vital signs, trailing 12-h counts of laboratory observations by group, "
           "static fields, shock index, pulse pressure and a SIRS-criteria count; 116 columns, feature set *full*). A second pre-specified set *physio* (77 columns) drops the measurement-process features (staleness, observation counts, ICU length of stay and hospital-admission time). "
-          "Unit tests check that features at hour t do not change when later rows are altered. Four score generators were trained on source training data only: a SIRS rule (number of satisfied criteria, no training), L2-regularised logistic regression (penalty chosen on source validation AUROC), "
-          "LightGBM gradient boosting [@ke2017_lgbm] (early stopping on source validation log-loss), and a one-layer gated recurrent unit network [@cho2014] with 64 hidden units. "
+          "Unit tests check that features at hour t do not change when later rows are altered. Four score generators were trained on source training data only: a rule counting the satisfied systemic inflammatory response syndrome (SIRS) criteria (no training), L2-regularised logistic regression (LR; penalty chosen on source validation AUROC), "
+          "LightGBM gradient-boosted decision trees (GBDT) [@ke2017_lgbm] (early stopping on source validation log-loss), and a one-layer gated recurrent unit (GRU) network [@cho2014] with 64 hidden units. "
           "Gradient boosting with hand-built features was the dominant approach in the Challenge and is treated as the strong baseline. No hyper-parameter was tuned on target data. "
           "Scores are log-odds (LR, GBDT, GRU) or the SIRS count; the threshold τ is applied to the score.")
     doc.h("Alert policies and estimands", 2)
@@ -49,10 +49,16 @@ def methods(doc, r, cfg):
           "If the true prevalence exceeds the bound (π > π~max~) the guarantee degrades gracefully to α (1 − π~max~)/(1 − π) rather than disappearing; the bound is sufficient but not necessary, because it discards the term π S~T~(τ) ≥ 0. "
           f"We used π~max~ = {cfg['pi_max']:.2f} and δ = {cfg['delta']:.2f}; the bound is {cfg['pi_max'] / (r.ds.septic_pct.max() / 100):.1f} times the larger prevalence of septic stays observed in the two hospitals, and sensitivity analyses vary π~max~ over {{{', '.join(f'{x:.2f}' for x in cfg.get('pi_max_grid', []))}}} (Additional file 2). "
           "The guarantee requires that the silent pool contain complete stays, i.e. maxima over the entire stay, and that it be exchangeable with the deployment population (no temporal drift between silent mode and go-live). Neither can be tested with our data (Limitations).")
-    doc.p("Comparators were: **SRC** (smallest τ with FAI ≤ α on the labeled source-calibration split, deployed unchanged); **UQ** (unlabeled quantile matching: choose τ at T so that total patient alert incidence equals that of SRC on the source calibration split; "
-          "variants *UQ-hour* (hour-level quantile) and *UQ-rate* (matching the cooldown-policy alert rate) form part of the ablation); **IW** (importance weighting of source-calibration non-septic stays by a logistic-regression domain classifier on patient-level summaries, "
-          "weights clipped at 20 [@shimodaira2000]); **LOCAL-n** (labeled local calibration with n target patients drawn from the pool: plug-in FAI, or an exact one-sided Clopper–Pearson bound [@clopper1934] with confidence 1 − δ, *LOCAL-CP*); and **ORACLE** (smallest τ with FAI ≤ α on the test set; not deployable, reference only). "
-          "Methods that use the silent pool never read its labels; only LOCAL-n reads labels of the n sampled pool patients.")
+    doc.p("Thresholds are applied as \"alert if score ≥ τ\". Every rule that selects the smallest feasible τ takes the smallest representable single-precision value for which its constraint holds, i.e. the value just above the largest patient maximum that must stay below τ; ties are therefore broken in favor of alerting fewer patients. ")
+    doc.p("Comparators were the following.")
+    doc.bullets([
+        "**SRC:** the smallest τ with FAI ≤ α on the labeled source-calibration split, deployed unchanged.",
+        "**UQ:** unlabeled quantile matching; choose τ at T so that total patient alert incidence equals that of SRC on the source calibration split. The variants *UQ-hour* (hour-level quantile) and *UQ-rate* (matching the cooldown-policy alert rate) form part of the ablation.",
+        "**IW:** importance weighting of source-calibration non-septic stays by a logistic-regression domain classifier on patient-level summaries, with weights clipped at 20 [@shimodaira2000].",
+        "**LOCAL-n:** labeled local calibration with n target patients drawn from the pool, using either the plug-in FAI or an exact one-sided Clopper–Pearson bound [@clopper1934] with confidence 1 − δ (*LOCAL-CP*).",
+        "**ORACLE:** the smallest τ with FAI ≤ α on the test set; not deployable, reference only.",
+    ])
+    doc.p("Methods that use the silent pool never read its labels; only LOCAL-n reads labels of the n sampled pool patients.")
     doc.h("Experiments", 2)
     doc.bullets([
         "**E1 transport (RQ1):** every model × direction × α, SRC and all comparators at their full silent pool.",
@@ -64,11 +70,18 @@ def methods(doc, r, cfg):
     ])
     doc.h("Statistical analysis", 2)
     doc.p("The unit of replication is the seed; within a seed, directions are averaged. We report means and standard deviations over seeds; percentile cluster bootstrap confidence intervals (patients as clusters, B = "
-          f"{cfg['n_boot']}) accompany every within-seed estimate in the result files. Six confirmatory tests were pre-specified and adjusted jointly by the Holm method at a family-wise level of 0.05: "
-          "(H1, three tests) one-sided exact Wilcoxon signed-rank tests of larger |FAI − α| of SRC under cross-hospital than within-hospital deployment for LR, GBDT and GRU; "
-          "(H2b) an exact one-sided binomial test of whether the proportion of (direction, seed, n ≥ 1,000) cells in which PB-DKW attains coverage ≥ 0.95 exceeds 0.95 (GBDT); "
-          "(H2c) a Wilcoxon test of the timely-sensitivity cost of PB-DKW relative to ORACLE (GBDT); and (H4) a one-sided Wilcoxon test that PB-DKW coverage is higher at π′ = 6 % than at π′ = 25 % when π~max~ = 15 % (GBDT). "
-          "All other comparisons are exploratory and labeled as such. Seeds capture variability from patient splits and model training within the two hospitals; they do not capture variability between hospitals, so inferences are conditional on these two hospitals and the two transport directions. Negative and null results are reported.")
+          f"{cfg['n_boot']}) accompany every within-seed estimate in the result files. Six confirmatory tests were pre-specified and adjusted jointly by the Holm method at a family-wise level of 0.05.")
+    doc.bullets([
+        "**H1 (three tests):** one-sided exact Wilcoxon signed-rank tests of larger |FAI − α| of SRC under cross-hospital than within-hospital deployment, for LR, GBDT and GRU.",
+        "**H2b:** an exact one-sided binomial test of whether the proportion of (direction, seed, n ≥ 1,000) cells in which PB-DKW attains coverage ≥ 0.95 exceeds 0.95 (GBDT).",
+        "**H2c:** a Wilcoxon test of the timely-sensitivity cost of PB-DKW relative to ORACLE (GBDT).",
+        "**H4:** a one-sided Wilcoxon test that PB-DKW coverage is higher at π′ = 6 % than at π′ = 25 % when π~max~ = 15 % (GBDT).",
+    ])
+    doc.p("All other comparisons are exploratory and labeled as such. Seeds capture variability from patient splits and model training within the two hospitals; they do not capture variability between hospitals, so inferences are conditional on these two hospitals and the two transport directions. Negative and null results are reported.")
     doc.h("Implementation", 2)
+    x = r.indep()
+    indep = (f" An independent re-implementation of the patient-level false-alert incidence, timely sensitivity and the SRC and PB-DKW thresholds with plain loops (`tools/independent_check.py`; only model scores, labels and the patient split are shared with the pipeline) "
+             f"reproduced the pipeline's values in {x[0]} cells ({len(x[3])} score generators × {x[4]} seeds × 4 transport directions × 2 rules) with a maximum absolute difference of {max(x[1], x[2]):.0e} in either quantity.") if x else ""
     doc.p("All steps run from one command (`run_all.py --mode full`), on CPU only (4 cores); a `--mode quick` run on a 15 % subsample verifies the pipeline. Software versions and hardware are saved with the results. "
-          "Unit tests cover the causal features, the utility metric, threshold selection (including ties), the PB identity and the guarantee on synthetic data, and the statistical helpers.")
+          "An AI coding agent assisted with the literature search, code, analysis and drafting under the author's direction (Declarations). "
+          "Unit tests cover the causal features, the utility metric, threshold selection (including ties), the PB identity and the guarantee on synthetic data, and the statistical helpers." + indep)

@@ -41,6 +41,10 @@ def main():
         del data; import gc; gc.collect()                     # free feature matrices before the worker pool starts
         from src.training.runner import run_experiments
         run_experiments(cfg, cfg_path, log, a.workers)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+    from independent_check import run as independent_check          # plain-loop re-implementation of FAI / sensitivity / SRC / PB-DKW
+    for m in [m for m in cfg["models"] if m != "sirs"]:
+        independent_check(cfg, m, cfg["seeds"], log.info)
     from src.statistics import analysis
     analysis.run(cfg, log)
     from src.visualization import make_all

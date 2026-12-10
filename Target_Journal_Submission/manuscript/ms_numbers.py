@@ -29,6 +29,15 @@ class R:
     def p(self, p):
         return "<0.001" if p < 0.001 else f"{p:.3f}" if p < 0.1 else f"{p:.2f}"
 
+
+    def indep(self):
+        """(cells compared, max |FAI diff|, max |sens diff|) of the independent re-implementation (tools/independent_check.py)."""
+        import glob
+        fs = sorted(glob.glob(os.path.join(self.res, "independent_check_*.csv")))
+        if not fs: return None
+        d = pd.concat([pd.read_csv(f) for f in fs])
+        return len(d), float(d.abs_diff_fai.max()), float(d.abs_diff_sens.max()), sorted(d.model.unique()), int(d.seed.nunique())
+
     # --------------------------------------------------------------- lookups
     def m(self, model, kind, method, col, alpha=None, fs="full"):
         """(mean, sd) over seeds of column `col` (fai, sens, rate, util, absdev, meets, ppv, lead_med, tau, incidence)."""

@@ -1,11 +1,11 @@
 def background(doc, cfg):
     doc.h("Background", 1)
     doc.p("Machine-learning sepsis early-warning systems are being deployed in hospitals, but their performance often falls when they leave the hospital in which they were developed. "
-          "An external validation of a widely implemented proprietary model reported discrimination and calibration in a new academic health system [@wong2021]; a later multicentre study validated an updated version of that model at four US systems [@jamano2026_esmv2]; "
-          "deep-learning studies across ICU databases report lower discrimination at unseen sites than at the development site [@moor2023; @burger2024]; "
-          "the usual remedy is adaptation with labeled target data (fine-tuning, retraining or domain adaptation), and the best strategy depends on how much target data are available [@moor2023; @npjdm2026_shift]; "
-          "and a systematic review of 91 real-time sepsis prediction studies found that only about half used full-window validation with both model- and outcome-level metrics, with utility scores falling from internal to external validation [@npjdm2025_srpm_review]. "
-          "Most of this work concerns discrimination (AUROC/AUPRC) and model adaptation.")
+          "An external validation of a widely implemented proprietary model reported discrimination and calibration in a new academic health system [@wong2021], and a later multicentre study validated an updated version of that model at four US systems [@jamano2026_esmv2]. "
+          "Deep-learning studies across ICU databases report lower discrimination at unseen sites than at the development site [@moor2023; @burger2024]. "
+          "The usual remedy is adaptation with labeled target data (fine-tuning, retraining or domain adaptation), and the best strategy depends on how much target data are available [@moor2023; @npjdm2026_shift]. "
+          "A systematic review of 91 real-time sepsis prediction studies found that only about half used full-window validation with both model- and outcome-level metrics, with utility scores falling from internal to external validation [@npjdm2025_srpm_review]. "
+          "Most of this work concerns discrimination (area under the receiver operating characteristic or precision–recall curve, AUROC/AUPRC) and model adaptation.")
     doc.p("For clinicians the operational quantity is different: how many patients are alerted, and how many of them do not develop sepsis. In ambulatory care, repeated alerts and heavier workload were associated with lower alert acceptance [@ancker2017], "
           "and reviews of sepsis alerting recommend local validation and transparent threshold selection [@ejcm2026_alerts]. "
           "A model can keep its discrimination while its alert policy becomes unworkable in a new setting: a recent three-database study of vasopressor-initiation alerts found that, with thresholds set to a fixed alert rate on a calibration set, "

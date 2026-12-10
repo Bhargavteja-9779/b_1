@@ -11,13 +11,13 @@ from sec_background import background
 from sec_methods import methods
 from sec_results import results
 from sec_discussion import abstract, discussion, conclusions, limitations_block
-from sec_declarations import declarations
+from sec_declarations import declarations, abbreviations
 
 RES = os.path.join(HERE, "..", "code", "results"); FIG = os.path.join(RES, "figures"); TAB = os.path.join(RES, "tables")
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 cfg = yaml.safe_load(open(os.path.join(HERE, "..", "code", "config", "default.yaml")))
 PREREG_COMMIT = "ff33d26"
-TITLE = "Silent-mode calibration of alert thresholds for sepsis early-warning scores transported between hospitals: a pre-specified two-hospital evaluation with a finite-sample false-alert bound"
+TITLE = "Silent-mode threshold calibration for sepsis early-warning scores moved between hospitals: a pre-specified two-hospital evaluation of a finite-sample false-alert bound"
 SHORT = "Silent-mode threshold calibration for sepsis alerts"
 
 # --------------------------------------------------------------------- numbering in order of first citation in the text
@@ -38,15 +38,29 @@ def table_frames():
     t5 = t5[(t5["Deployment"] == "cross") & (t5["Method"].isin(["UQ", "PB", "PB-DKW", "LOCAL-CP"])) & (t5["n"].astype(str).isin(["100", "500", "1000", "all"]))]
     t5 = t5.replace({"n": {"all": "whole pool"}})
     t6 = rd("table6_prevalence_robustness.csv"); t6.columns = ["True pool prevalence π′ (%)"] + [c.replace("π_max", "π~max~") for c in t6.columns[1:]]
+    for c in t6.columns[1:]: t6[c] = t6[c].map(lambda x: f"{float(x):.2f}")
     t8 = rd("table8_efficiency.csv").drop(columns=[c for c in ["Peak RSS, MB"] if c in rd("table8_efficiency.csv").columns])
+    t8["Parameters"] = t8["Parameters"].map(lambda x: f"{int(float(x)):,}")
+    ic = [c for c in t8.columns if c.startswith("Inference")][0]; t8[ic] = t8[ic].map(lambda x: f"{float(x):.2f}")
     t10 = rd("table10_confirmatory.csv")
-    return {"t1": rd("table1_dataset.csv"), "t2": rd("table2_discrimination.csv"), "t3": rd("table3_transport_gap_SRC.csv"), "t4": t4, "t5": t5, "t6": t6, "t8": t8, "t9": rd("table9_confusion_gbdt_cross.csv"), "t10": t10}
+    nm = {"lr": "LR", "gbdt": "GBDT", "gru": "GRU"}
+    def _lab(x):
+        h, _, m = x.partition("_"); return f"{h} ({nm.get(m, m)})"
+    t10["Test"] = t10["Test"].map(_lab)
+    t10["Hypothesis"] = (t10["Hypothesis"].str.replace("|FAI-alpha|", "|FAI − α|", regex=False).str.replace("alpha=.10", "α = 0.10", regex=False)
+                         .str.replace("pi'=6% > pi'=25% (pi_max=15%)", "π′ = 6 % > π′ = 25 % (π~max~ = 15 %)", regex=False).str.replace(">=", "≥", regex=False)
+                         .str.replace("(lr)", "(LR)", regex=False).str.replace("(gbdt)", "(GBDT)", regex=False).str.replace("(gru)", "(GRU)", regex=False)
+                         .str.replace("(GBDT, n≥1000)", "(GBDT, n ≥ 1,000)", regex=False).str.replace("coverage≥0.95", "coverage ≥ 0.95", regex=False))
+    for c in ("p (raw)", "p (Holm)"): t10[c] = t10[c].map(lambda x: f"{float(x):.3g}" if float(x) < 1 else "1")
+    t9 = rd("table9_confusion_gbdt_cross.csv")
+    for c in t9.columns[1:]: t9[c] = t9[c].map(lambda x: f"{int(float(x)):,}")
+    return {"t1": rd("table1_dataset.csv"), "t2": rd("table2_discrimination.csv"), "t3": rd("table3_transport_gap_SRC.csv"), "t4": t4, "t5": t5, "t6": t6, "t8": t8, "t9": t9, "t10": t10}
 
 
 CAPTIONS = {
     "workflow": "Study workflow. A score generator is trained at the source hospital; the threshold is chosen by one of the rules from the source calibration split (SRC), the unlabeled target pool (UQ, IW, PB, PB-DKW), labeled target patients (LOCAL) or the labeled target test set (ORACLE); and all rules are evaluated on the same held-out target test patients.",
-    "dataset": "(a) Cohorts and event rates in the two hospitals. (b) Observation density of selected variables by hospital (hospital-specific measurement processes).",
-    "roc": "Hour-level discrimination of the score generators within and across hospitals (ROC and precision–recall curves; mean over seeds).",
+    "dataset": "(a) Distribution of ICU stay length (hours, clipped at 200) by hospital. (b) Observation density: fraction of hourly rows with an observed value, by variable and hospital (hospital-specific measurement processes). (c) Septic stays (percentage and number) in each hospital.",
+    "roc": "Hour-level discrimination of the score generators within and across hospitals (ROC and precision–recall curves for the first seed, seed 11, on the held-out test split; AUROC and AUPRC are given in the legends and, as mean (SD) over ten seeds, in Table 2).",
     "gap": "Transport gap of the source-calibrated threshold (SRC). (a) False-alert incidence (FAI) within and across hospitals against the nominal level α. (b) Timely sensitivity and alert burden. Points are seed-level values, bars the mean.",
     "methods": "Threshold rules under cross-hospital deployment for the four score generators (columns), nominal α = 0.10 (dashed line): false-alert incidence (top) and timely sensitivity (bottom); mean ± SD over 10 seeds. LOCAL-CP uses the whole pool as labeled sample; ORACLE is not deployable.",
     "cov": "Coverage P(FAI ≤ α) over pool resamples as a function of the sample size n for (a) cross-hospital and (b) within-hospital deployment, and (c) the mean timely sensitivity of the rules (cross-hospital). LightGBM, α = 0.10, π~max~ = 0.15, δ = 0.05; mean ± SD over seeds and directions (SD clipped to [0, 1]). Dotted line: 1 − δ = 0.95. PB-DKW issues no alert for n < 208 (sensitivity 0).",
@@ -90,6 +104,29 @@ def _clean(s):
 VENUE_FIX = {"neural information processing systems": "Advances in Neural Information Processing Systems"}
 
 
+PARTICLES = {"van", "von", "de", "der", "den", "da", "di", "del", "la", "le"}
+OA_AUTH = json.load(open("openalex_authors.json")) if os.path.exists("openalex_authors.json") else {}
+
+
+def _split_name(n):
+    """Return (family, given) from an OpenAlex display name ('Family, Given' or 'Given Family')."""
+    n = n.replace("\u2010", "-").strip()
+    if "," in n:
+        fam, giv = [x.strip() for x in n.split(",", 1)]
+        return fam, giv
+    t = n.split()
+    i = next((j for j, w in enumerate(t[1:], 1) if w.lower() in PARTICLES), len(t) - 1)
+    return " ".join(t[i:]), " ".join(t[:i])
+
+
+def _ini(g):
+    return "".join(w[0].upper() for w in g.replace("-", " ").split() if w)
+
+
+def _fix_case(t):
+    return t.capitalize() if t and t.isupper() else t
+
+
 def ref_text():
     v = json.load(open("literature_verify.json")); mx = pd.read_csv("literature_matrix.csv").set_index("key")
     out = {}
@@ -101,20 +138,26 @@ def ref_text():
             au = [a for a in c.get("authors", [])]; n = c.get("n_authors", len(au))
             groups = [a for a in au if not a[1]]                      # collaborative/group names carry no given name
             people = [a for a in au if a[1]]
-            def ini(g): return "".join(w[0] for w in g.replace("-", " ").split() if w)
-            names = [f"{fam} {ini(g)}" for fam, g in people[:6]]
+            def ini(g): return "".join(w[0].upper() for w in g.replace("-", " ").split() if w)
+            names = [f"{(fam.title() if fam.isupper() or fam.islower() else fam)} {ini(g)}" for fam, g in people[:6]]
             trunc = n > len(au) or n > 6 or len(people) < n - len(groups)
             s = ", ".join(names) + (", et al" if trunc else "") + (f"; {_clean(groups[0][0])}" if groups else "") + ". "
             vol = c.get("volume") or ""; iss = c.get("issue") or ""; pg = c.get("page") or ""
             cont = c.get("container") or "medRxiv (preprint)"
             tail = f"{cont}. {c.get('year')}" + (f";{vol}" if vol else "") + (f"({iss})" if iss else "") + (f":{pg}" if pg else "") + "."
-            out[k] = f"{s}{_clean(c['title'])}. {tail} doi:{doi}"
+            out[k] = f"{s}{_fix_case(_clean(c['title']))}. {tail} doi:{doi}"
         else:
             row = mx.loc[k]; fa = row.first_author.split(); fam = fa[-1]; g = "".join(w[0] for w in fa[:-1])
             venue = VENUE_FIX.get(str(row.venue).lower(), row.venue)
             pg = f":{bib['first_page']}-{bib['last_page']}" if bib.get("first_page") and bib.get("last_page") else ""
             tail = f"{venue}. {int(row.year_openalex)}" + (f";{bib['volume']}" if bib.get("volume") else "") + pg + "." + (f" doi:{doi}" if doi else " (no DOI assigned)")
-            out[k] = f"{fam} {g}, et al. {row.title}. {tail}"
+            if k in OA_AUTH:
+                al = [_split_name(x) for x in OA_AUTH[k]]
+                names = [f"{f_} {_ini(g_)}" for f_, g_ in al[:6]]
+                auth = ", ".join(names) + (", et al" if len(al) > 6 else "")
+                out[k] = f"{auth}. {row.title}. {tail}"
+            else:
+                out[k] = f"{fam} {g}, et al. {row.title}. {tail}"
     return out
 
 
@@ -140,6 +183,7 @@ def main(skip_pdf=False):
     discussion(doc, r, cfg, fig, tab)
     limitations_block(doc, r, cfg)
     conclusions(doc, r, cfg)
+    abbreviations(doc)
     declarations(doc, cfg, PREREG_COMMIT)
     doc.references(ref_text())
     doc.page_break()

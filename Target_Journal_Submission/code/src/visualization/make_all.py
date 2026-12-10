@@ -66,7 +66,7 @@ def fig_workflow(fdir):
 def fig_dataset(res, fdir):
     L, O, D = _rd(res, "stay_lengths.csv"), _rd(res, "observation_density.csv"), _rd(res, "dataset_stats.csv")
     if L.empty: return
-    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), gridspec_kw=dict(width_ratios=[1.1, 1.5, 0.8]))
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 4.1), gridspec_kw=dict(width_ratios=[1.1, 1.5, 0.8]))
     ax = axs[0]
     bins = np.linspace(0, 200, 41)
     for h, c in (("A", "#257de0"), ("B", "#f47230")):
@@ -104,11 +104,11 @@ def fig_discrimination(cfg, res, fdir, log):
             sc = load_scores(cfg, "full", m, s, seed)[t][rows]
             fpr, tpr, _ = roc_curve(y, sc); pr, rc, _ = precision_recall_curve(y, sc)
             a1, a2 = roc_auc_score(y, sc), average_precision_score(y, sc)
-            axs[0, j].plot(fpr, tpr, color=MCOL[m], lw=1.1, label=f"{MNAME[m]} {a1:.3f}")
+            axs[0, j].plot(fpr, tpr, color=MCOL[m], lw=1.1, label=f"{MNAME[m].replace('Logistic regression', 'LR').replace('SIRS rule', 'SIRS')} {a1:.3f}")
             axs[1, j].plot(rc, pr, color=MCOL[m], lw=1.1, label=f"{a2:.3f}")
         axs[0, j].plot([0, 1], [0, 1], color="#bbbbbb", lw=0.7, ls="--"); axs[0, j].set_title(f"{s}→{t} ({'transport' if s != t else 'within'})", fontsize=8)
-        axs[0, j].set_xlabel("False-positive rate (hour level)"); axs[1, j].set_xlabel("Recall (hour level)")
-        axs[0, j].legend(frameon=False, loc="lower right", fontsize=5.6, title="AUROC", title_fontsize=5.8); axs[1, j].legend(frameon=False, loc="upper right", fontsize=5.6, title="AUPRC", title_fontsize=5.8)
+        axs[0, j].set_xlabel("False-positive rate"); axs[1, j].set_xlabel("Recall")
+        axs[0, j].legend(frameon=False, loc="lower right", fontsize=5.6, title="AUROC", title_fontsize=5.8, handlelength=1.1, borderaxespad=0.2, labelspacing=0.25); axs[1, j].legend(frameon=False, loc="upper right", fontsize=5.6, title="AUPRC", title_fontsize=5.8)
         axs[1, j].set_ylim(0, 0.25)
     axs[0, 0].set_ylabel("True-positive rate"); axs[1, 0].set_ylabel("Precision")
     fig.suptitle(f"Hour-level discrimination on the held-out test split (seed {seed})", fontsize=8.5, y=1.0)
@@ -328,7 +328,7 @@ def fig_efficiency(cfg, res, fdir):
     axs[0].bar(x, e.train_s_mean.clip(lower=1e-4), yerr=e.train_s_sd.fillna(0), color=[MCOL[m] for m in e.index], width=0.6, capsize=2); axs[0].set_yscale("log")
     axs[0].set_ylabel("Training time (s, log)"); axs[0].set_xticks(x); axs[0].set_xticklabels(names)
     axs[1].bar(x, e.infer_s_per_1k.clip(lower=1e-7) * 1000.0, color=[MCOL[m] for m in e.index], width=0.6); axs[1].set_yscale("log")
-    axs[1].set_ylabel("Inference (ms per 1,000 patient-hours, log)"); axs[1].set_xticks(x); axs[1].set_xticklabels(names)
+    axs[1].set_ylabel("Inference time\n(ms per 1,000 patient-hours, log)", fontsize=7.5); axs[1].set_xticks(x); axs[1].set_xticklabels(names)
     if not raw.empty:
         c = raw[(raw.exp == "E1") & raw.calib_ms.notna()].groupby("method").calib_ms.median().sort_values()
         c = c[c > 0]
@@ -364,8 +364,8 @@ def fig_forest(cfg, res, fdir):
     ax = axs[0]; rows = [t for t in st["confirmatory"] if t["id"].startswith("H1") or t["id"].startswith("H2c")]
     for i, t in enumerate(rows):
         lo, hi = t.get("ci", [np.nan, np.nan]); ax.errorbar(t["effect"], i, xerr=[[t["effect"] - lo], [hi - t["effect"]]], fmt="o", color="#257de0", capsize=2, ms=4.5)
-        ax.text(1.02, i, f"p_Holm = {t['p_holm']:.3g}", transform=ax.get_yaxis_transform(), fontsize=6, va="center")
-    ax.set_yticks(range(len(rows))); ax.set_yticklabels([r["id"].replace("_", " ") for r in rows], fontsize=7); ax.invert_yaxis(); ax.axvline(0, color="#555", lw=0.8)
+        ax.text(1.02, i, f"Holm p = {t['p_holm']:.4f}", transform=ax.get_yaxis_transform(), fontsize=6, va="center")
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels([r["id"].replace("_", " ").replace("gbdt", "GBDT").replace("lr", "LR").replace("gru", "GRU") for r in rows], fontsize=7); ax.invert_yaxis(); ax.axvline(0, color="#555", lw=0.8)
     ax.set_xlabel("Paired mean difference (seed level)\nH1: cross − within |FAI−α|;  H2c: sensitivity ORACLE − PB-DKW", fontsize=6.5); ax.set_title("Confirmatory family", fontsize=8); _panel(ax, "a")
     ax = axs[1]
     if not pr.empty:

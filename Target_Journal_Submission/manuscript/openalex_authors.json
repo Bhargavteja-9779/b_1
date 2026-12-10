@@ -1,0 +1,51 @@
+{
+ "pac_labelshift2024": [
+  "Si, Wenwen",
+  "Sangdon Park",
+  "Insup Lee",
+  "Edgar Dobriban",
+  "Osbert Bastani"
+ ],
+ "lipton2018": [
+  "Zachary C. Lipton",
+  "Yu-Xiang Wang",
+  "Alex J. Smola"
+ ],
+ "tibshirani2019": [
+  "Ryan J. Tibshirani",
+  "Rina Foygel Barber",
+  "Emmanuel J. Cand\u00e8s",
+  "Aaditya Ramdas"
+ ],
+ "uai2025_labelfree_sets": [
+  "Kevin Kasa",
+  "Zhang, Zhiyu",
+  "Heng Yang",
+  "Graham W. Taylor"
+ ],
+ "watch2025": [
+  "Drew Prinster",
+  "Xing Han",
+  "Anqi Liu",
+  "Suchi Saria"
+ ],
+ "ke2017_lgbm": [
+  "Guolin Ke",
+  "Qi Meng",
+  "Thomas Finley",
+  "Taifeng Wang",
+  "Wei Chen",
+  "Weidong Ma",
+  "Qiwei Ye",
+  "Tie\u2010Yan Liu"
+ ],
+ "cho2014": [
+  "Kyunghyun Cho",
+  "Bart van Merri\u00ebnboer",
+  "\u00c7a\u011flar G\u00fcl\u00e7ehre",
+  "Dzmitry Bahdanau",
+  "Fethi Bougares",
+  "Holger Schwenk",
+  "Yoshua Bengio"
+ ]
+}

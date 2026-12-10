@@ -10,7 +10,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Cm, Inches
 
-TOKEN = re.compile(r"(\*\*.+?\*\*|\*.+?\*|\^.+?\^|~.+?~)")
+TOKEN = re.compile(r"(`[^`]+`|\*\*.+?\*\*|\*.+?\*|\^.+?\^|~.+?~)")
 
 
 class Doc:
@@ -43,7 +43,8 @@ class Doc:
     def _runs(self, p, text, size=None, bold=None):
         for part in TOKEN.split(text):
             if not part: continue
-            if part.startswith("**") and part.endswith("**"): r = p.add_run(part[2:-2]); r.bold = True
+            if part.startswith("`") and part.endswith("`") and len(part) > 2: r = p.add_run(part[1:-1]); r.font.name = "Courier New"
+            elif part.startswith("**") and part.endswith("**"): r = p.add_run(part[2:-2]); r.bold = True
             elif part.startswith("*") and part.endswith("*") and len(part) > 2: r = p.add_run(part[1:-1]); r.italic = True
             elif part.startswith("^") and part.endswith("^"): r = p.add_run(part[1:-1]); r.font.superscript = True
             elif part.startswith("~") and part.endswith("~"): r = p.add_run(part[1:-1]); r.font.subscript = True
