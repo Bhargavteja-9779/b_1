@@ -51,7 +51,7 @@ def run(cfg, log):
             if q.empty: continue
             q["m"] = pd.Categorical(q.method, ORDER, ordered=True); q = q.sort_values(["alpha", "m"])
             out[tag] = pd.DataFrame({"α": q.alpha, "Method": q.method, "FAI": [ms(x, y) for x, y in zip(q.fai_mean, q.fai_sd)],
-                                     "Seeds with FAI ≤ α (%)": (100 * q.meets_mean).round(0).astype(int).astype(str), "Timely sensitivity": [ms(x, y) for x, y in zip(q.sens_mean, q.sens_sd)],
+                                     "Runs with FAI ≤ α (%)": (100 * q.meets_mean).round(0).astype(int).astype(str), "Timely sensitivity": [ms(x, y) for x, y in zip(q.sens_mean, q.sens_sd)],
                                      "Alerts/100 pt-days": [ms(x, y, 2) for x, y in zip(q.rate_mean, q.rate_sd)], "Normalized utility": [ms(x, y) for x, y in zip(q.util_mean, q.util_sd)],
                                      "Lead time, h (median)": [f"{x:.1f}" if pd.notna(x) else "" for x in q.lead_med_mean]})
         p = mk[(mk.featureset == "physio") & (mk.kind == "cross") & (mk.alpha == a)].copy()

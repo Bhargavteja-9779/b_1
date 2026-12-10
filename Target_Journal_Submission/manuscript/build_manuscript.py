@@ -35,8 +35,8 @@ a = r.alpha
 def table_frames():
     t4 = rd("table4_methods_gbdt_cross.csv"); t4 = t4[t4["α"].astype(float).round(3) == round(a, 3)].drop(columns=["α"])
     t5 = rd("table5_coverage_gbdt.csv")
-    t5 = t5[(t5["Deployment"] == "cross") & (t5["Method"].isin(["UQ", "PB", "PB-DKW", "LOCAL-CP"])) & (t5["n"].astype(str).isin(["100", "500", "1000", "All"]) | (t5["n"].astype(str) == "0"))]
-    t5 = t5.replace({"n": {"0": "All"}})
+    t5 = t5[(t5["Deployment"] == "cross") & (t5["Method"].isin(["UQ", "PB", "PB-DKW", "LOCAL-CP"])) & (t5["n"].astype(str).isin(["100", "500", "1000", "all"]))]
+    t5 = t5.replace({"n": {"all": "whole pool"}})
     t6 = rd("table6_prevalence_robustness.csv"); t6.columns = ["True pool prevalence π′ (%)"] + [c.replace("π_max", "π~max~") for c in t6.columns[1:]]
     t8 = rd("table8_efficiency.csv").drop(columns=[c for c in ["Peak RSS, MB"] if c in rd("table8_efficiency.csv").columns])
     t10 = rd("table10_confirmatory.csv")
@@ -62,8 +62,8 @@ TCAP = {
     "t2": "Hour-level discrimination (AUROC, AUPRC) for training hospital → test hospital, mean (SD) over 10 seeds.",
     "t3": f"Source-calibrated threshold (SRC) within and across hospitals at α = {a:.2f}; mean (SD) over 10 seeds. FAI: false-alert incidence among non-septic stays; |FAI−α|: absolute deviation from the nominal level.",
     "t10": "Confirmatory tests (pre-registered family of six, Holm correction).",
-    "t4": f"Threshold rules under cross-hospital deployment (LightGBM, α = {a:.2f}); mean (SD) over 10 seeds. Seeds with FAI ≤ α: percentage of seed × direction runs (n = 20) with FAI at or below α.",
-    "t5": f"Coverage P(FAI ≤ α) over silent/labeled pool resamples by pool size n (cross-hospital, α = {a:.2f}; π~max~ = {cfg['pi_max']:.2f}, δ = {cfg['delta']:.2f}; LightGBM); mean (SD) over seeds and directions.",
+    "t4": f"Threshold rules under cross-hospital deployment (LightGBM, α = {a:.2f}); mean (SD) over 10 seeds. Runs with FAI ≤ α: percentage of seed × direction runs (n = 20) with FAI at or below α.",
+    "t5": f"Coverage P(FAI ≤ α) over silent/labeled pool resamples by pool size n (cross-hospital, α = {a:.2f}; π~max~ = {cfg['pi_max']:.2f}, δ = {cfg['delta']:.2f}; LightGBM); mean (SD) over seeds and directions. PB-DKW issues no alert below the minimum pool size (FAI and sensitivity are zero there by construction).",
     "t6": "Coverage of PB-DKW when the true prevalence π′ of the pool is varied (LightGBM, cross-hospital), by assumed bound π~max~.",
     "t8": "Computational cost: parameters, training time and inference time per 1,000 patient-hours (4 CPU cores; mean (SD) over runs). Peak memory is not reported because it could not be isolated per model (process-level measurement).",
     "t9": "Aggregated confusion counts of the stay-level alerts (any alert during the stay) for LightGBM, cross-hospital, summed over seeds and both directions.",
@@ -82,24 +82,38 @@ def place(doc, frames):
 
 
 # --------------------------------------------------------------------- references (Vancouver, from Crossref/OpenAlex records fetched during the audit)
+def _clean(s):
+    import html, re as _re
+    return _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", "", s or ""))).strip()
+
+
+VENUE_FIX = {"neural information processing systems": "Advances in Neural Information Processing Systems"}
+
+
 def ref_text():
     v = json.load(open("literature_verify.json")); mx = pd.read_csv("literature_matrix.csv").set_index("key")
     out = {}
     for k, x in v.items():
         c = x.get("crossref") or {}
         doi = (x.get("doi") or "").replace("https://doi.org/", "")
+        bib = x.get("biblio") or {}
         if c:
-            au = c.get("authors", []); n = c.get("n_authors", len(au))
-            def ini(g): return "".join(w[0] for w in g.replace("-", " ").split() if w) if g else ""
-            names = [f"{fam} {ini(g)}" for fam, g in au[:6]]
-            s = ", ".join(names) + (", et al" if n > 6 or len(au) < n else "") + ". "
+            au = [a for a in c.get("authors", [])]; n = c.get("n_authors", len(au))
+            groups = [a for a in au if not a[1]]                      # collaborative/group names carry no given name
+            people = [a for a in au if a[1]]
+            def ini(g): return "".join(w[0] for w in g.replace("-", " ").split() if w)
+            names = [f"{fam} {ini(g)}" for fam, g in people[:6]]
+            trunc = n > len(au) or n > 6 or len(people) < n - len(groups)
+            s = ", ".join(names) + (", et al" if trunc else "") + (f"; {_clean(groups[0][0])}" if groups else "") + ". "
             vol = c.get("volume") or ""; iss = c.get("issue") or ""; pg = c.get("page") or ""
             cont = c.get("container") or "medRxiv (preprint)"
             tail = f"{cont}. {c.get('year')}" + (f";{vol}" if vol else "") + (f"({iss})" if iss else "") + (f":{pg}" if pg else "") + "."
-            out[k] = f"{s}{c['title']}. {tail} doi:{doi}"
+            out[k] = f"{s}{_clean(c['title'])}. {tail} doi:{doi}"
         else:
             row = mx.loc[k]; fa = row.first_author.split(); fam = fa[-1]; g = "".join(w[0] for w in fa[:-1])
-            tail = f"{row.venue}. {int(row.year_openalex)}." + (f" doi:{doi}" if doi else " (no DOI assigned)")
+            venue = VENUE_FIX.get(str(row.venue).lower(), row.venue)
+            pg = f":{bib['first_page']}-{bib['last_page']}" if bib.get("first_page") and bib.get("last_page") else ""
+            tail = f"{venue}. {int(row.year_openalex)}" + (f";{bib['volume']}" if bib.get("volume") else "") + pg + "." + (f" doi:{doi}" if doi else " (no DOI assigned)")
             out[k] = f"{fam} {g}, et al. {row.title}. {tail}"
     return out
 
@@ -134,7 +148,7 @@ def main(skip_pdf=False):
                  "**Additional file 2.** Supplementary tables and figures (other models, feature set, policy sensitivity, perturbations, ICU-type subgroup, GRU training curves, forest plot).",
                  "**Additional file 3.** Literature search record, reference audit and claim–evidence audit.",
                  "**Additional file 4.** Pre-registration and deviations log (frozen at commit " + PREREG_COMMIT + ")."])
-    path = os.path.join(OUT, "manuscript.docx"); doc.save(path)
+    path = os.path.join(OUT, "manuscript.docx"); doc.save(path); json.dump(doc.cite_order, open(os.path.join(OUT, "cite_order.json"), "w"))
     print("saved", path, "figures", doc.fig_n, "tables", doc.tab_n, "references", len(doc.cite_order))
     if doc.fig_n != len(FIG_ORDER) or doc.tab_n != len(TAB_ORDER):
         print("WARNING: placed", doc.fig_n, "figures,", doc.tab_n, "tables; expected", len(FIG_ORDER), len(TAB_ORDER))

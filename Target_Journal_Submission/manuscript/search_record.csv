@@ -1,0 +1,42 @@
+source,query,date,notes
+OpenAlex works search,sepsis early prediction external validation different hospitals PhysioNet Challenge 2019 training set A training set B,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,domain generalization clinical time series hospital distribution shift sepsis prediction,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,informative missingness measurement process shortcut distribution shift clinical prediction model hospitals,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,augmentation randomizing measurement frequency sampling intensity robust clinical time series across hospitals,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,missingness pattern invariance training electronic health records domain generalization measurement intensity,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,PhysioNet Challenge 2019 sepsis training set A trained evaluated on set B hospital generalization,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,measurement frequency differences between hospitals sepsis prediction model transportability lab ordering,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,irregular sampling shift robustness clinical time series observation process augmentation,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,alarm rate control sepsis early warning threshold transfer across hospitals unlabeled calibration,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,conformal prediction sepsis early warning distribution shift hospitals,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,silent mode deployment threshold calibration unlabeled data new hospital early warning score alert rate,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,label-free estimation of external performance clinical prediction model unlabeled target data hospital shift,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,unsupervised performance estimation under dataset shift electronic health records without labels monitoring deployed model,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,alert fatigue false alarm control per patient guarantee conformal early warning score ICU,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,conformal risk control false alarm rate clinical early warning time series patient-level exchangeability,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,alert burden after external validation sepsis prediction model alerts per patient-day transport threshold,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Early prediction of sepsis from clinical data PhysioNet Computing in Cardiology Challenge 2019,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Predicting sepsis using deep learning across international sites,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,external validation of a widely implemented proprietary sepsis prediction model,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Third International Consensus Definitions for Sepsis and Septic Shock Sepsis-3,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,threshold selection under dataset shift without target labels clinical prediction model alert,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,silent deployment shadow mode clinical prediction model before go-live,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,alert fatigue false alerts sepsis prediction model alert burden,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,fixed alert rate evaluation sepsis early warning model comparison,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,tight constant Dvoretzky Kiefer Wolfowitz inequality,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Detecting and correcting for label shift with black box predictors,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Distribution-free risk-controlling prediction sets,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,TRIPOD+AI statement updated guidance reporting clinical prediction models machine learning,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Massart tight constant Dvoretzky-Kiefer-Wolfowitz inequality Annals of Probability,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Improving predictive inference under covariate shift by weighting the log-likelihood function,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,Light gradient boosting decision tree LightGBM highly efficient,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,sepsis prediction generalizability multiple hospitals Challenge 2019 cross-hospital performance drop,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,COMPOSER deep learning sepsis prediction conformal prediction uncertainty out-of-distribution,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,sepsis early warning model transfer between hospitals data pooling transfer learning critical care 2026,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,WATCH adaptive monitoring for AI deployments via weighted conformal martingales,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,sepsis prediction distribution shift mitigation strategies hospitals recalibration fine-tuning npj Digital Medicine,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,observation process shift missingness measurement frequency sepsis prediction external validation,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,PRISM sepsis early warning alert burden,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,alert burden sepsis prediction false alerts per true alert threshold hospital,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,estimating classifier performance without labels under distribution shift,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract
+OpenAlex works search,recalibrating alert threshold when deploying risk model at new hospital without outcome labels,2026-12-09,OpenAlex works API; relevance-ranked; top results screened by title/abstract

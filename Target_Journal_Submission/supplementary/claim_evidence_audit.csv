@@ -1,0 +1,33 @@
+id,section,claim,recomputed,criterion,status
+C01,Results/Cohort,"Hospital A has 20,336 and hospital B 20,000 stays","A=20336, B=20000",file counts of the raw PSV files,PASS
+C02_gbdt,Results/RQ1,SRC |FAI-alpha| larger cross- than within-hospital in all 10 seeds (gbdt),10/10 seeds; mean diff 0.148,all seeds,PASS
+C02_lr,Results/RQ1,SRC |FAI-alpha| larger cross- than within-hospital in all 10 seeds (lr),10/10 seeds; mean diff 0.249,all seeds,PASS
+C02_gru,Results/RQ1,SRC |FAI-alpha| larger cross- than within-hospital in all 10 seeds (gru),10/10 seeds; mean diff 0.277,all seeds,PASS
+C03,Results/RQ1,LightGBM SRC FAI is below alpha for A->B (0.054) and above for B->A (0.367),A->B 0.054; B->A 0.367,A->B < 0.10 < B->A,PASS
+C04,Results/RQ1,Timely sensitivity of SRC did not fall across hospitals (0.524 vs 0.527),cross 0.524; within 0.527,|difference| < 0.02,PASS
+C05,Results/RQ1,SRC alert burden under the 12-h cooldown is higher cross-hospital (33.2 vs 20.0 per 100 pt-days),cross 33.2; within 20.0,cross > within,PASS
+C06,Discussion,Mean hour-level AUROC fell by 0.062 (LightGBM) when transported,0.062,0.055 <= drop <= 0.07,PASS
+C07,Results/RQ2,UQ mean FAI near nominal (0.108) but at/below alpha in only 25 % of seed x direction runs,mean 0.108; 25 % <= alpha,mean within 0.02 of 0.10 and share <= 0.5,PASS
+C08_PB,Results/RQ2,"PB: FAI <= alpha in all seed x direction runs (cross-hospital, LightGBM)",100 %,100 %,PASS
+C08_PB-DKW,Results/RQ2,"PB-DKW: FAI <= alpha in all seed x direction runs (cross-hospital, LightGBM)",100 %,100 %,PASS
+C09,Results/RQ2,"PB-DKW FAI is below alpha in every E1 run of every model, direction and seed (incl. within hospital)",max FAI 0.062 over 160 runs,max <= alpha,PASS
+C10,Results/RQ2 (H2b),PB-DKW coverage >= 0.95 in 120/120 (direction x seed x n>=1000) cells,120/120,all cells,PASS
+C11,Results/RQ2,PB-DKW cannot issue an alert for n < 208: no-alert probability 1 at n=200 and < 1 at n=250,p_no_alert(200)=1.00; p_no_alert(250)=0.00,formula and data agree,PASS
+C12,Results/RQ2 (H2c),"Oracle minus PB-DKW timely sensitivity, averaged over four directions, is 0.132 (all seeds positive)",0.132; positive in 10/10 seeds,all seeds > 0,PASS
+C13,Results/RQ2,"IW reduces |FAI-alpha| relative to SRC by only ~0.041 (cross-hospital, LightGBM), i.e. a minor part of the gap (0.156)",gain 0.041; SRC gap 0.156,gain < 40 % of the gap,PASS
+C14,Results/RQ3 (H3),LOCAL-CP overtakes PB-DKW (whole pool) between n = 50 and n = 100 labeled patients,PB-DKW 0.331; n=50 0.286; n=100 0.355,50: below; 100: above,PASS
+C15,Results/RQ3,LOCAL-CP coverage ~0.97 at n=100; plug-in covers about half of the time at n=1000,CP 0.97; plug-in 0.51,"CP >= 0.95; plug-in in [0.4, 0.6]",PASS
+C16,Results/RQ4 (H4),PB-DKW coverage did not fall at pi'=25 % vs 6 % (H4 not supported),6 %: 1.00; 25 %: 1.00,coverage(25%) >= coverage(6%) - 0.01,PASS
+C17,Results/RQ4,The general bound alpha(1-pi_max)/(1-pi') held (FAI <= bound in >= 95 % of resamples) in all cells,min cell coverage_bound 1.00,all >= 0.95,PASS
+C18,Results/RQ4,PB-DKW mean FAI falls as pool prevalence rises (0.029 at 6 % -> 0.007 at 25 %),0.029 -> 0.007,monotone non-increasing from 6 % to 25 %,PASS
+C19,Results/RQ4,UQ FAI is prevalence-sensitive (0.124 at 3 % vs 0.053 at 25 %),0.124 vs 0.053,difference > 0.03,PASS
+C20,Results/RQ4,PB-DKW FAI stays below alpha under thinning and noise perturbations (LightGBM),max 0.054 over 100 runs,max <= alpha,PASS
+C21,Results/RQ4,SICU->MICU: SRC FAI 0.134 > alpha; PB-DKW with deploy-unit pool 0.028; with calibration-unit pool 0.122 > alpha,SRC 0.134; PB-DKW(deploy) 0.028; PB-DKW(cal) 0.122,as stated,PASS
+C22_lr,Results/RQ5,Physio feature set: cross-hospital SRC |FAI-alpha| still exceeds the within-hospital value (lr) (gap not removed),physio cross 0.111; full cross 0.265; physio within 0.009,physio cross > 2 x physio within,PASS
+C22_gru,Results/RQ5,Physio feature set: cross-hospital SRC |FAI-alpha| still exceeds the within-hospital value (gru) (gap not removed),physio cross 0.168; full cross 0.286; physio within 0.006,physio cross > 2 x physio within,PASS
+C22_gbdt,Results/RQ5,Physio feature set: cross-hospital SRC |FAI-alpha| still exceeds the within-hospital value (gbdt) (gap not removed),physio cross 0.100; full cross 0.157; physio within 0.005,physio cross > 2 x physio within,PASS
+C23,Results/RQ5,Physio set reduces LightGBM cross-hospital SRC FAI (0.141 vs 0.210 on the same five seeds),0.141 vs 0.210,physio lower,PASS
+C24,Results/Error analysis,"FAI increases with stay-length tertile for ORACLE, SRC and PB-DKW (LightGBM, cross-hospital)","{'ORACLE': [0.036, 0.083, 0.177], 'SRC': [0.109, 0.206, 0.311], 'PB-DKW': [0.015, 0.029, 0.082]}",monotone increasing,PASS
+C25,Methods/Statistics,"Six confirmatory tests, Holm-adjusted; smallest attainable exact Wilcoxon p with 10 pairs is 2/2^10 -> 0.00098 raw (one-sided: 1/2^10)",raw 0.000977; holm 0.00586,raw = 1/1024 and holm = 6 x raw,PASS
+C26,Results/H1,H1 met for all three trainable models after Holm,"H1_lr:True, H1_gbdt:True, H1_gru:True",all True,PASS
+C27,Results/H4,H4 not supported (Holm p = 1),p_holm 1.00,not significant,PASS

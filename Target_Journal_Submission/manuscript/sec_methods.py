@@ -8,7 +8,7 @@ def methods(doc, r, cfg):
     doc.p("We performed a retrospective, simulation-based deployment study on two open ICU data sets. A sepsis early-warning model is developed at a *source* hospital S and deployed unchanged at a *target* hospital T "
           "with a fixed alert threshold. The question is how that threshold should be set at T when only *unlabeled* score streams (collected in \"silent mode\") are available. "
           "The design, hypotheses, estimands and statistical plan were written and committed to the project repository before any model was trained (pre-registration file, version 1.0). "
-          "Clarifications and changes made before results were inspected are logged in a deviations file; no change was made after the full results were seen (see Declarations). "
+          "Clarifications and changes made before results were inspected, and any change made afterwards, are logged in a deviations file (see Declarations). "
           "Reporting follows the TRIPOD+AI statement [@tripodai2024] (checklist in Additional file 1).")
     doc.h("Data", 2)
     doc.p("We used the public training sets of the PhysioNet/Computing in Cardiology Challenge 2019 [@reyna2020; @reyna2019cinc]: hospital system A (Beth Israel Deaconess Medical Center) and hospital system B (Emory University Hospital). "
