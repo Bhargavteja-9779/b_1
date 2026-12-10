@@ -1,0 +1,8 @@
+Feature set,Model,Parameters,"Training time, s","Inference, ms/1,000 pt-h","Peak RSS, MB",Runs
+full,LightGBM,2325,6.9 (3.2),0.9206,2838,20
+full,GRU,35521,18.5 (5.4),3.4427,3648,20
+full,Logistic regression,117,8.9 (1.1),1.4555,2838,20
+full,SIRS rule,0,0.0 (0.0),0.0148,2386,20
+physio,LightGBM,2620,4.1 (0.5),0.8652,3648,10
+physio,GRU,22081,21.7 (4.7),1.7996,3648,10
+physio,Logistic regression,78,4.8 (0.7),0.7658,3648,10

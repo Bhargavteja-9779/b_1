@@ -1,0 +1,14 @@
+{
+  "A_exact_duplicate_series_within": 0,
+  "A_duplicate_ids": 0,
+  "A_near_duplicate_head5_groups": 0,
+  "B_exact_duplicate_series_within": 0,
+  "B_duplicate_ids": 0,
+  "B_near_duplicate_head5_groups": 0,
+  "exact_duplicate_series_across_hospitals": 0,
+  "near_duplicate_head5_across_hospitals": 0,
+  "split_overlap_or_missing_problems": 0,
+  "causal_features": "forward fill and trailing windows only (src/preprocessing/features.py); unit-tested in tests/test_features.py",
+  "preprocessing_fit_on": "source-train only (LR/GRU imputation medians and scalers)",
+  "hyperparameter_selection_on": "source-validation only"
+}

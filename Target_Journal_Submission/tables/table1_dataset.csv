@@ -1,0 +1,9 @@
+Characteristic,Hospital A,Hospital B
+Patients (ICU stays),"20,336","20,000"
+Hourly rows,"790,215","761,995"
+"Septic stays, n (%)","1,790 (8.8)","1,142 (5.7)"
+"Stay length, hours: median (IQR)",39 (25-47),38 (23-47)
+"Age, years: median",64.7,62.0
+"Male, %",58.2,53.7
+"ICU type known, %",53.2,69.5
+"Sepsis onset t_s, hour of stay: median (IQR)",34 (13-77),34 (9-79)

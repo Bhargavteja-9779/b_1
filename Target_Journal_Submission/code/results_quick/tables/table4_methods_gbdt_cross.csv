@@ -1,4 +1,4 @@
-α,Method,FAI,Seeds with FAI ≤ α (%),Timely sensitivity,Alerts/100 pt-days,Normalized utility,"Lead time, h (median)"
+α,Method,FAI,Runs with FAI ≤ α (%),Timely sensitivity,Alerts/100 pt-days,Normalized utility,"Lead time, h (median)"
 0.1,SRC,0.260 (0.004),25,0.427 (0.057),34.25 (1.03),0.160 (0.013),31.4
 0.1,UQ,0.098 (0.012),50,0.315 (0.073),15.78 (0.25),0.162 (0.009),27.1
 0.1,UQ-hour,0.117 (0.009),25,0.335 (0.100),17.46 (0.44),0.155 (0.018),28.9

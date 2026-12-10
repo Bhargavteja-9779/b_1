@@ -100,7 +100,7 @@ def limitations_block(doc, r, cfg):
 def conclusions(doc, r, cfg):
     a = r.alpha
     doc.h("Conclusions", 1)
-    doc.p(f"In a pre-specified comparison on two open hospital data sets, a threshold calibrated at a source hospital to a false-alert incidence of {a:.2f} did not deliver that incidence at the other hospital, in any of three trained score generators. "
+    doc.p(f"In a pre-specified comparison on two open hospital data sets, a threshold calibrated at a source hospital to a false-alert incidence of {a:.2f} did not deliver that incidence at the other hospital: the deviation was larger than within hospital for all three trained score generators and depended on the transport direction (far above the target from B to A, close to or below it from A to B). "
           "A prevalence-bounded rule with a Dvoretzky–Kiefer–Wolfowitz slack, which uses only unlabeled silent-mode scores, held the incidence below the nominal level in every cell tested, at a measurable cost in sensitivity, "
           "and a small number of labeled patients made labeled local calibration preferable. Hospitals that deploy transported sepsis scores should treat the threshold as a quantity to be re-established locally, "
           "and silent-mode scores can bound the false-alert burden before any outcome labels exist. Prospective and multi-site validation is needed before the procedure is used clinically.")

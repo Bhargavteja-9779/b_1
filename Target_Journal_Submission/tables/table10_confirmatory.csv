@@ -1,0 +1,7 @@
+Test,Hypothesis,n,Effect / estimate,p (raw),p (Holm),"Significant (Holm, 0.05)"
+H1_lr,SRC |FAI-alpha| cross > within (lr),10,0.2486,0.000977,0.00586,yes
+H1_gbdt,SRC |FAI-alpha| cross > within (gbdt),10,0.1484,0.000977,0.00586,yes
+H1_gru,SRC |FAI-alpha| cross > within (gru),10,0.2767,0.000977,0.00586,yes
+H2b_gbdt,"PB-DKW cells with coverage>=0.95 (GBDT, n>=1000) vs 0.95",120,1.000 of cells ≥ 0.95,0.00212,0.00586,yes
+H2c_gbdt,"timely sensitivity ORACLE - PB-DKW (GBDT, alpha=.10)",10,0.1319,0.00195,0.00586,yes
+H4_gbdt,PB-DKW coverage at pi'=6% > pi'=25% (pi_max=15%),40,0.0000,1,1,no

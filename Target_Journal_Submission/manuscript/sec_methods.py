@@ -66,7 +66,7 @@ def methods(doc, r, cfg):
         f"**E3/E4e coverage and label efficiency (RQ2, RQ3):** for each (direction, model, seed) {cfg['n_resamples']} resamples of n ∈ {{{', '.join(str(x) for x in cfg['silent_sizes'] if x)}}} or the whole pool, drawn without replacement from the silent pool; coverage is the proportion of resamples with FAI on the test set ≤ α.",
         f"**E4 robustness (RQ4):** pool resampled to prevalence π′ ∈ {{{', '.join(f'{100 * x:.0f} %' for x in cfg['prevalence_grid'])}}}; laboratory observations at T thinned (keep probability ∈ {{{', '.join(str(x) for x in cfg['thin_grid'])}}}); Gaussian noise on vital signs (σ ∈ {{{', '.join(str(x) for x in cfg['noise_grid'])}}} × SD).",
         "**E5 generalisation:** within-hospital ICU-type shift (calibrate on MICU patients, deploy on SICU patients and vice versa; stays with unknown unit excluded) and the *physio* feature set.",
-        "**E6 efficiency, E7 sensitivity (α, π~max~, δ, cooldown R ∈ {6, 12, 24} h, detection window ∈ {12, 24} h) and E8 error analysis** (false alerts by ICU type, stay length and observation density).",
+        "**E6 efficiency, E7 sensitivity and E8 error analysis:** cost of the score generators and rules; sensitivity analyses over α, π~max~, δ, cooldown R ∈ {6, 12, 24} h and detection window ∈ {12, 24} h; false alerts by ICU type, stay length and observation density.",
     ])
     doc.h("Statistical analysis", 2)
     doc.p("The unit of replication is the seed; within a seed, directions are averaged. We report means and standard deviations over seeds; percentile cluster bootstrap confidence intervals (patients as clusters, B = "

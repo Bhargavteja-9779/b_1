@@ -35,7 +35,7 @@ rows.sort()
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
 with open(os.path.join(ROOT, "MANIFEST.md"), "w") as fh:
     fh.write("# Submission package manifest\n\n")
-    fh.write(f"Built from repository commit {commit}. The `code/` folder (pipeline, tests, configs, protocol, locked requirements) is listed in `code/README.md`; ")
+    fh.write(f"Built from the working tree on top of repository commit {commit}. The `code/` folder (pipeline, tests, configs, protocol, locked requirements) is listed in `code/README.md`; ")
     fh.write("raw data are not stored (download script and SHA-256 manifest of the files are in `code/scripts` and `code/data`).\n\n")
     fh.write("| Folder | Content |\n|---|---|\n| `journal_selection/` | journal measurement, comparison, verification log, selected journal |\n")
     fh.write("| `manuscript/` | `Manuscript.docx`/`.pdf` (final), builders, audits, literature records |\n| `code/` | complete reproducible pipeline (`run_all.py --mode quick|full`) |\n")
